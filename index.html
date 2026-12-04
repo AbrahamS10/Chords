@@ -208,6 +208,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   </ul></div></details>
 
   <details><summary>Acerca de esta app</summary><div class="bd">
+   <p><b>Para actualizar la app:</b> desliza el dedo hacia abajo desde la parte de arriba de la pantalla y suéltalo.</p>
    <p>Código abierto con licencia MIT: úsala, compártela o hazte tu propia copia.</p>
    <p><a href="https://github.com/AbrahamS10/Chords" target="_blank" rel="noopener">github.com/AbrahamS10/Chords</a></p>
   </div></details>
@@ -215,6 +216,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <button id="gu-ok">Cerrar</button>
  </div>
 </div>
+<style>
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:30;transform:translate(-50%,-90px);opacity:0;background:var(--acc);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;border-radius:20px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+@media (display-mode: standalone){#ptr{top:calc(env(safe-area-inset-top) + 12px)}}
+</style>
+<div id="ptr" role="status" aria-live="polite">↓ Baja para actualizar</div>
 <script>
 var FAM=[
  {title:"Raíz en 6ª cuerda",sub:"forma E",root:0,items:[
@@ -318,13 +324,50 @@ document.getElementById("prev").onclick=function(){go(-1)};
 document.getElementById("next").onclick=function(){go(1)};
 var sx=null;
 var st=document.getElementById("stage");
-st.addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX},{passive:true});
+var sy=0;
+st.addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
 st.addEventListener("touchend",function(e){
-  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
-  if(Math.abs(dx)>50)go(dx<0?1:-1);
+  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);
 },{passive:true});
 document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
 tree();draw();view();
+(function(){
+  var el=document.getElementById("ptr"),y0=null,x0=0,dyc=0,busy=false,T=90;
+  function show(p,txt){el.textContent=txt;el.style.transition="none";el.style.opacity=p;el.style.transform="translate(-50%,"+(p*90-90)+"px)"}
+  function hide(){el.style.transition="transform .2s,opacity .2s";el.style.opacity=0;el.style.transform="translate(-50%,-90px)"}
+  function modal(){return !document.getElementById("ayuda").hidden||!document.getElementById("guia").hidden}
+  document.addEventListener("touchstart",function(e){
+    y0=null;if(busy||modal()||e.touches.length!==1)return;
+    var p=document.getElementById("panel");
+    if(p&&!p.classList.contains("off")&&p.contains(e.target)&&p.scrollTop>0)return;
+    y0=e.touches[0].clientY;x0=e.touches[0].clientX;dyc=0;
+  },{passive:true});
+  document.addEventListener("touchmove",function(e){
+    if(y0===null)return;
+    var dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+    if(dy<=0||Math.abs(dx)>dy){dyc=0;hide();return}
+    dyc=dy;var p=Math.min(dy/T,1);
+    show(p,p>=1?"↑ Suelta para actualizar":"↓ Baja para actualizar");
+  },{passive:true});
+  function fin(){
+    if(y0===null)return;y0=null;
+    if(dyc>=T){
+      busy=true;show(1,"Actualizando…");
+      var go=function(){location.reload()};
+      try{
+        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+          navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).then(go,go);
+          setTimeout(go,2500);
+        }else go();
+      }catch(e){go()}
+    }else hide();
+    dyc=0;
+  }
+  document.addEventListener("touchend",fin,{passive:true});
+  document.addEventListener("touchcancel",function(){y0=null;dyc=0;hide()},{passive:true});
+})();
+
 (function(){
   var g=document.getElementById("guia"),N=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
   var cs=[["6ª",4],["5ª",9],["4ª",2]],h='<table class="nt"><tr><th>Traste</th>';
