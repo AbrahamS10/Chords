@@ -213,7 +213,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
   <details><summary>Cómo hacer que suene</summary><div class="bd"><ul>
    <li>Con <b>−</b> y <b>+</b> eliges en qué traste va la raíz. La app te dice el nombre del acorde (por ejemplo <b>G Mayor</b>).</li>
-   <li><b>Rasgueo</b> toca las cuerdas de la más grave a la más aguda, rápido. <b>Arpegio</b> las toca una por una. Tocar el diagrama también hace sonar el rasgueo.</li>
+   <li><b>Rasgueo</b> toca las cuerdas de la más grave a la más aguda, rápido. <b>Arpegio</b> las toca una por una.</li>
    <li>Suena en afinación estándar (E A D G B E).</li>
    <li>Si no oyes nada en iPhone, sube el volumen y revisa que el interruptor lateral de silencio esté apagado.</li>
   </ul></div></details>
@@ -411,7 +411,6 @@ document.getElementById("fm").onclick=function(){R--;upd()};
 document.getElementById("fp").onclick=function(){R++;upd()};
 document.getElementById("strum").onclick=function(){sonar("strum")};
 document.getElementById("arp").onclick=function(){sonar("arp")};
-document.getElementById("draw").addEventListener("click",function(){sonar("strum")});
 tree();draw();view();
 (function(){
   var el=document.getElementById("ptr"),y0=null,x0=0,dyc=0,busy=false,T=90;

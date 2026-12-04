@@ -24,7 +24,7 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 1. Toca **☰ Acordes** para abrir el árbol (al entrar está oculto y se ve el acorde en grande). Elige la **raíz**: 6ª, 5ª o 4ª cuerda.
 2. Elige el grupo y el acorde (Básicos, Sus, Séptimas, Sextas y novenas, Jazz).
 3. Usa **◀ ▶** o desliza el dedo sobre el diagrama para pasar al siguiente acorde.
-4. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. **Rasgueo** y **Arpegio** (o tocar el diagrama) lo hacen sonar.
+4. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar.
 5. **✕ Ocultar** esconde el árbol otra vez para ver el acorde en pantalla completa.
 6. **📖** abre una guía opcional (cómo leer el diagrama, por qué la forma se puede mover por el mástil, cómo nombrar el acorde y qué significa cada tipo). **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
 
