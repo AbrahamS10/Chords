@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#121418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Acordes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Acordes móviles en el mástil</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1b1d22;--mut:#6b7078;--line:#9aa0a8;--acc:#e0621a;--dot:#1b1d22;--bar:#c9ccd2;--chip:#e7e4dc}
+@media(prefers-color-scheme:dark){:root{--bg:#121418;--card:#1c1f26;--ink:#eceef2;--mut:#9aa1ad;--line:#6c7380;--acc:#ff8a3d;--dot:#eceef2;--bar:#3a404b;--chip:#272b34}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--chip)}
+#bar .t{flex:1;min-width:0;line-height:1.15}
+#bar .t b{display:block;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .t small{color:var(--mut);font-size:12px}
+.btn{background:var(--chip);border-radius:12px;padding:10px 13px;font-size:14px;font-weight:600;min-width:44px}
+#tog{background:var(--acc);color:#fff}
+</style>
+<div id="bar">
+  <button class="btn" id="tog" aria-expanded="true">✕ Ocultar</button>
+  <div class="t"><b id="nm"></b><small id="rt"></small></div>
+  <button class="btn" id="prev" aria-label="Anterior">◀</button>
+  <button class="btn" id="next" aria-label="Siguiente">▶</button>
+</div>
+<style>
+#panel{flex:0 1 auto;max-height:48dvh;overflow-y:auto;padding:8px 10px 10px;border-bottom:1px solid var(--chip);background:var(--card)}
+#panel.off{display:none}
+.fam>button.fh{width:100%;text-align:left;padding:10px 6px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.fam>button.fh span{color:var(--acc);width:14px}
+.fam>button.fh small{color:var(--mut);font-weight:400;font-size:12px}
+.kids{margin:0 0 6px 12px;padding-left:12px;border-left:2px solid var(--chip)}
+.grp{position:relative;padding:4px 0 6px}
+.grp::before{content:"";position:absolute;left:-12px;top:17px;width:10px;border-top:2px solid var(--chip)}
+.grp>em{display:block;font-style:normal;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);border-radius:16px;padding:8px 13px;font-size:14px}
+.chip.on{background:var(--acc);color:#fff;font-weight:700}
+</style>
+<div id="panel"></div>
+<style>
+#stage{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px 12px;touch-action:pan-y}
+#stage svg{flex:1 1 0;min-height:0;width:100%;max-width:520px}
+#nums{color:var(--mut);font-size:15px;letter-spacing:.14em;font-variant-numeric:tabular-nums;padding-top:4px}
+</style>
+<div id="stage"><div id="draw" style="flex:1 1 0;min-height:0;width:100%;max-width:520px;display:flex"></div><div id="nums"></div></div>
+<script>
+var FAM=[
+ {title:"Raíz en 6ª cuerda",sub:"forma E",root:0,items:[
+  ["Mayor","0 2 2 1 0 0"],["menor","0 2 2 0 0 0"],["7","0 2 0 1 0 0"],["m7","0 2 0 0 0 0"],
+  ["maj7","0 2 1 1 0 0"],["6","0 2 2 1 2 0"],["m6","0 2 2 0 2 0"],["9","0 2 0 1 0 2"],
+  ["sus4","0 2 2 2 0 0"],["5","0 2 2 x x x"],["7 jazz","0 x 0 1 0 x"],
+  ["m7 jazz","0 x 0 0 0 x"],["maj7 jazz","0 x 1 1 0 x"],["m7b5","0 x 0 0 -1 x"]]},
+ {title:"Raíz en 5ª cuerda",sub:"forma A",root:1,items:[
+  ["Mayor","x 0 2 2 2 0"],["menor","x 0 2 2 1 0"],["7","x 0 2 0 2 0"],["m7","x 0 2 0 1 0"],
+  ["maj7","x 0 2 1 2 0"],["6","x 0 2 2 2 2"],["m6","x 0 2 2 1 2"],["sus2","x 0 2 2 0 0"],
+  ["sus4","x 0 2 2 3 0"],["9","x 0 -1 0 0 0"],["7#9","x 0 -1 0 1 x"],["m7b5","x 0 1 0 1 x"],
+  ["dim7","x 0 1 -1 1 x"],["aug","x 0 -1 -2 -2 x"],["5","x 0 2 2 x x"]]},
+ {title:"Raíz en 4ª cuerda",sub:"forma D",root:2,items:[
+  ["Mayor","x x 0 2 3 2"],["menor","x x 0 2 3 1"],["7","x x 0 2 1 2"],["m7","x x 0 2 1 1"],
+  ["maj7","x x 0 2 2 2"],["sus4","x x 0 2 3 3"],["dim7","x x 0 1 0 1"]]}
+];
+var GR=[["Básicos",["Mayor","menor","5","aug"]],["Sus",["sus2","sus4"]],["Séptimas",["7","m7","maj7","m7b5","dim7"]],
+ ["Sextas y novenas",["6","m6","9","7#9"]],["Jazz (sin cuerdas graves)",["7 jazz","m7 jazz","maj7 jazz"]]];
+FAM.forEach(function(fm){
+  fm.groups=[];fm.flat=[];
+  GR.forEach(function(g){
+    var l=fm.items.filter(function(it){return g[1].indexOf(it[0])>=0});
+    l.sort(function(a,b){return g[1].indexOf(a[0])-g[1].indexOf(b[0])});
+    if(l.length){fm.groups.push([g[0],l]);l.forEach(function(it){fm.flat.push(it)})}
+  });
+});
+var S={f:0,i:0,open:0,show:true};
+function parse(s){return s.split(" ").map(function(v){return v==="x"?"x":parseInt(v,10)})}
+function barre(f){
+  var z=[],i;for(i=0;i<6;i++)if(f[i]===0)z.push(i);
+  if(z.length<2)return null;
+  var r=z[z.length-1];
+  for(var a=0;a<z.length;a++){
+    var l=z[a];if(r-l<2)break;
+    var ok=true;for(i=l;i<=r;i++){if(f[i]==="x"||f[i]<0){ok=false;break}}
+    if(ok)return [l,r];
+  }
+  return null;
+}
+function svg(f,root){
+  var X0=24,G=14.4,T=28,R=21,N=5,mn=0,i;
+  for(i=0;i<6;i++)if(f[i]!=="x"&&f[i]<mn)mn=f[i];
+  var cx=function(k){return X0+k*G},cy=function(v){return T+(v-mn+.5)*R};
+  var o='<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="diagrama de acorde">';
+  for(i=0;i<=N;i++)o+='<line x1="'+cx(0)+'" x2="'+cx(5)+'" y1="'+(T+i*R)+'" y2="'+(T+i*R)+'" stroke="var(--line)" stroke-width="'+(i===0?2.6:1)+'"/>';
+  for(i=0;i<6;i++)o+='<line x1="'+cx(i)+'" x2="'+cx(i)+'" y1="'+T+'" y2="'+(T+N*R)+'" stroke="var(--line)" stroke-width="'+(1+(5-i)*.12)+'"/>';
+  for(i=0;i<6;i++)if(f[i]==="x")o+='<text x="'+cx(i)+'" y="19" text-anchor="middle" font-size="10" fill="var(--mut)">✕</text>';
+  o+='<text x="9" y="'+(cy(0)+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--acc)">R</text>';
+  var b=barre(f);
+  if(b)o+='<rect x="'+(cx(b[0])-6.5)+'" y="'+(cy(0)-6.5)+'" width="'+(cx(b[1])-cx(b[0])+13)+'" height="13" rx="6.5" fill="var(--bar)"/>';
+  for(i=0;i<6;i++)if(f[i]!=="x")o+='<circle cx="'+cx(i)+'" cy="'+cy(f[i])+'" r="6.2" fill="'+(i===root?"var(--acc)":"var(--dot)")+'"/>';
+  return o+'</svg>';
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function tree(){
+  var h="";
+  FAM.forEach(function(fm,k){
+    var op=S.open===k;
+    h+='<div class="fam"><button class="fh" data-f="'+k+'"><span>'+(op?"▾":"▸")+'</span>'+fm.title+' <small>'+fm.sub+'</small></button>';
+    if(op){
+      h+='<div class="kids">';
+      fm.groups.forEach(function(g){
+        h+='<div class="grp"><em>'+g[0]+'</em><div class="chips">';
+        g[1].forEach(function(it){
+          var on=S.f===k&&fm.flat[S.i]===it;
+          h+='<button class="chip'+(on?" on":"")+'" data-f="'+k+'" data-n="'+fm.flat.indexOf(it)+'">'+esc(it[0])+'</button>';
+        });
+        h+='</div></div>';
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  document.getElementById("panel").innerHTML=h;
+}
+function draw(){
+  var fm=FAM[S.f],it=fm.flat[S.i],f=parse(it[1]);
+  document.getElementById("draw").innerHTML=svg(f,fm.root);
+  document.getElementById("nums").textContent=f.join("  ");
+  document.getElementById("nm").textContent=it[0];
+  document.getElementById("rt").textContent=fm.title+" · "+fm.sub;
+}
+function view(){
+  var p=document.getElementById("panel"),t=document.getElementById("tog");
+  p.classList.toggle("off",!S.show);
+  t.textContent=S.show?"✕ Ocultar":"☰ Acordes";
+  t.setAttribute("aria-expanded",S.show);
+}
+function go(d){
+  var n=FAM[S.f].flat.length;S.i=(S.i+d+n)%n;S.open=S.f;draw();tree();
+  var c=document.querySelector(".chip.on");if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest"});
+}
+document.getElementById("panel").addEventListener("click",function(e){
+  var c=e.target.closest(".chip");
+  if(c){S.f=+c.dataset.f;S.i=+c.dataset.n;S.open=S.f;draw();tree();return}
+  var h=e.target.closest(".fh");
+  if(h){var k=+h.dataset.f;S.open=S.open===k?-1:k;tree()}
+});
+document.getElementById("tog").onclick=function(){S.show=!S.show;view()};
+document.getElementById("prev").onclick=function(){go(-1)};
+document.getElementById("next").onclick=function(){go(1)};
+var sx=null;
+var st=document.getElementById("stage");
+st.addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX},{passive:true});
+st.addEventListener("touchend",function(e){
+  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>50)go(dx<0?1:-1);
+},{passive:true});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+tree();draw();view();
+</script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});</script>
+</body>
+</html>
