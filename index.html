@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121418">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,8 +14,8 @@
 :root{--bg:#f6f4ef;--card:#fff;--ink:#1b1d22;--mut:#6b7078;--line:#9aa0a8;--acc:#e0621a;--dot:#1b1d22;--bar:#c9ccd2;--chip:#e7e4dc}
 @media(prefers-color-scheme:dark){:root{--bg:#121418;--card:#1c1f26;--ink:#eceef2;--mut:#9aa1ad;--line:#6c7380;--acc:#ff8a3d;--dot:#eceef2;--bar:#3a404b;--chip:#272b34}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -96,6 +96,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <small>Puedes volver a ver esto con el botón <b>?</b></small>
  </div>
 </div>
+<style>
+@media (max-width:360px){#bar{gap:5px;padding:6px}.btn{padding:9px 10px;font-size:13px;min-width:40px}#helpbtn{width:36px;min-width:36px}#bar .t b{font-size:17px}}
+@media (orientation:landscape) and (max-height:520px){#bar{padding:4px 8px}.btn{padding:7px 12px}#bar .t b{font-size:17px}#panel{max-height:44dvh}#stage{padding:4px 8px 6px}#nums{font-size:13px;padding-top:2px}}
+</style>
 <script>
 var FAM=[
  {title:"Raíz en 6ª cuerda",sub:"forma E",root:0,items:[
