@@ -100,6 +100,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media (max-width:360px){#bar{gap:5px;padding:6px}.btn{padding:9px 10px;font-size:13px;min-width:40px}#helpbtn{width:36px;min-width:36px}#bar .t b{font-size:17px}}
 @media (orientation:landscape) and (max-height:520px){#bar{padding:4px 8px}.btn{padding:7px 12px}#bar .t b{font-size:17px}#panel{max-height:44dvh}#stage{padding:4px 8px 6px}#nums{font-size:13px;padding-top:2px}}
 </style>
+<style>
+/* Instalada como app en iPhone: iOS difumina la franja bajo la barra de estado; bajamos el contenido para que no quede borroso */
+@media (display-mode: standalone){body{padding-top:calc(env(safe-area-inset-top) + 22px)}}
+</style>
 <script>
 var FAM=[
  {title:"Raíz en 6ª cuerda",sub:"forma E",root:0,items:[
