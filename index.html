@@ -57,7 +57,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #stage svg{flex:1 1 0;min-height:0;width:100%;max-width:520px}
 #nums{color:var(--mut);font-size:15px;letter-spacing:.14em;font-variant-numeric:tabular-nums;padding-top:4px}
 </style>
-<div id="stage"><div id="draw" style="flex:1 1 0;min-height:0;width:100%;max-width:520px;display:flex"></div><div id="nums"></div></div>
+<div id="stage"><div id="draw" style="flex:1 1 0;min-height:0;width:100%;max-width:520px;display:flex"></div><div id="nums"></div>
+<div id="ctl">
+  <div class="row">
+    <button class="btn" id="fm" aria-label="Un traste hacia abajo">−</button>
+    <div class="mid"><small>Raíz en el traste <b id="fr">3</b></small><span id="cn"></span></div>
+    <button class="btn" id="fp" aria-label="Un traste hacia arriba">+</button>
+  </div>
+  <div class="row">
+    <button class="btn pl" id="strum">🔊 Rasgueo</button>
+    <button class="btn pl" id="arp">🎶 Arpegio</button>
+  </div>
+</div></div>
 <style>
 #helpbtn{padding:10px 0;width:40px;min-width:40px;text-align:center}
 #ayuda{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -200,6 +211,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
    <li><b>Practica moviendo la mano completa</b>, no dedo por dedo. De eso se trata.</li>
   </ul></div></details>
 
+  <details><summary>Cómo hacer que suene</summary><div class="bd"><ul>
+   <li>Con <b>−</b> y <b>+</b> eliges en qué traste va la raíz. La app te dice el nombre del acorde (por ejemplo <b>G Mayor</b>).</li>
+   <li><b>Rasgueo</b> toca las cuerdas de la más grave a la más aguda, rápido. <b>Arpegio</b> las toca una por una. Tocar el diagrama también hace sonar el rasgueo.</li>
+   <li>Suena en afinación estándar (E A D G B E).</li>
+   <li>Si no oyes nada en iPhone, sube el volumen y revisa que el interruptor lateral de silencio esté apagado.</li>
+  </ul></div></details>
+
   <details><summary>Ejercicio de 1 minuto</summary><div class="bd"><ul>
    <li>Elige <b>Raíz en 6ª → Mayor</b>.</li>
    <li>Tócalo con la R en el traste 1, luego en el 3 y luego en el 5, deslizando la mano sin cambiar la forma.</li>
@@ -208,7 +226,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   </ul></div></details>
 
   <details><summary>Acerca de esta app</summary><div class="bd">
-   <p><b>Para actualizar la app:</b> desliza el dedo hacia abajo desde la parte de arriba de la pantalla y suéltalo.</p>
    <p>Código abierto con licencia MIT: úsala, compártela o hazte tu propia copia.</p>
    <p><a href="https://github.com/AbrahamS10/Chords" target="_blank" rel="noopener">github.com/AbrahamS10/Chords</a></p>
   </div></details>
@@ -217,10 +234,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  </div>
 </div>
 <style>
-#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:30;transform:translate(-50%,-90px);opacity:0;background:var(--acc);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;border-radius:20px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-@media (display-mode: standalone){#ptr{top:calc(env(safe-area-inset-top) + 12px)}}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);z-index:30;width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:3px solid var(--chip);border-top-color:var(--acc);background:var(--card);transform:translate(-50%,-90px);opacity:0;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#ptr.spin{animation:sp .8s linear infinite}
+@keyframes sp{to{transform:translate(-50%,0) rotate(360deg)}}
 </style>
-<div id="ptr" role="status" aria-live="polite">↓ Baja para actualizar</div>
+<div id="ptr" aria-hidden="true"></div>
+<style>
+#ctl{width:100%;max-width:520px;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+#ctl .row{display:flex;gap:8px;align-items:center}
+#ctl .mid{flex:1;text-align:center;line-height:1.15;min-width:0}
+#ctl .mid small{display:block;color:var(--mut);font-size:12px}
+#cn{display:block;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctl .pl{flex:1;background:var(--acc);color:#fff}
+#fm,#fp{width:52px;font-size:20px;line-height:1;padding:8px 0}
+.btn:disabled{opacity:.35}
+</style>
 <script>
 var FAM=[
  {title:"Raíz en 6ª cuerda",sub:"forma E",root:0,items:[
@@ -302,6 +330,7 @@ function draw(){
   document.getElementById("nums").textContent=f.join("  ");
   document.getElementById("nm").textContent=it[0];
   document.getElementById("rt").textContent=fm.title+" · "+fm.sub;
+  if(typeof upd==="function")upd();
 }
 function view(){
   var p=document.getElementById("panel"),t=document.getElementById("tog");
@@ -331,11 +360,63 @@ st.addEventListener("touchend",function(e){
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);
 },{passive:true});
 document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+var OPEN=[40,45,50,55,59,64],NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],R=3,AC=null,BUF={};
+function curShape(){var fm=FAM[S.f],it=fm.flat[S.i];return {fm:fm,it:it,f:parse(it[1])}}
+function upd(){
+  var c=curShape(),m=0;
+  c.f.forEach(function(v){if(v!=="x"&&v<m)m=v});
+  var lo=-m;if(R<lo)R=lo;if(R>15)R=15;
+  document.getElementById("fr").textContent=R;
+  document.getElementById("cn").textContent=NN[(OPEN[c.fm.root]+R)%12]+" "+c.it[0];
+  document.getElementById("fm").disabled=R<=lo;
+  document.getElementById("fp").disabled=R>=15;
+}
+function ctxA(){
+  if(!AC){
+    var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    AC=new C();var cmp=AC.createDynamicsCompressor();cmp.connect(AC.destination);AC.out=cmp;
+    try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  }
+  if(AC.state==="suspended")AC.resume();
+  return AC;
+}
+function pluckBuf(c,midi){
+  var k=midi+"@"+c.sampleRate;if(BUF[k])return BUF[k];
+  var f=440*Math.pow(2,(midi-69)/12),sr=c.sampleRate,D=sr/f-0.5,len=Math.floor(sr*3),L=Math.ceil(D)+2,n;
+  var b=c.createBuffer(1,len,sr),d=b.getChannelData(0),g=Math.pow(0.001,1/(f*2.8)),mean=0;
+  for(n=0;n<L;n++){d[n]=Math.random()*2-1;mean+=d[n]}
+  mean/=L;for(n=0;n<L;n++)d[n]-=mean;
+  for(n=1;n<L;n++)d[n]=0.5*d[n]+0.5*d[n-1];
+  for(n=L;n<len;n++){
+    var a=n-D,i=Math.floor(a),fr=a-i;
+    d[n]=g*0.5*((d[i]*(1-fr)+d[i+1]*fr)+(d[i-1]*(1-fr)+d[i]*fr));
+  }
+  var mx=0;for(n=0;n<len;n++){var q=Math.abs(d[n]);if(q>mx)mx=q}
+  var sc=0.9/(mx||1),fade=Math.floor(sr*0.3);
+  for(n=0;n<len;n++){d[n]*=sc*(n>len-fade?(len-n)/fade:1)}
+  return BUF[k]=b;
+}
+function sonar(modo){
+  var c=ctxA();if(!c)return;
+  var cs=curShape(),notes=[],step=modo==="arp"?0.28:0.045,t0=c.currentTime+0.04;
+  cs.f.forEach(function(v,i){if(v!=="x")notes.push(OPEN[i]+R+v)});
+  var vol=0.6/Math.sqrt(notes.length);
+  notes.forEach(function(m,j){
+    var src=c.createBufferSource(),gn=c.createGain();
+    src.buffer=pluckBuf(c,m);gn.gain.value=vol*(0.92+0.08*Math.random());
+    src.connect(gn);gn.connect(c.out);src.start(t0+j*step);
+  });
+}
+document.getElementById("fm").onclick=function(){R--;upd()};
+document.getElementById("fp").onclick=function(){R++;upd()};
+document.getElementById("strum").onclick=function(){sonar("strum")};
+document.getElementById("arp").onclick=function(){sonar("arp")};
+document.getElementById("draw").addEventListener("click",function(){sonar("strum")});
 tree();draw();view();
 (function(){
   var el=document.getElementById("ptr"),y0=null,x0=0,dyc=0,busy=false,T=90;
-  function show(p,txt){el.textContent=txt;el.style.transition="none";el.style.opacity=p;el.style.transform="translate(-50%,"+(p*90-90)+"px)"}
-  function hide(){el.style.transition="transform .2s,opacity .2s";el.style.opacity=0;el.style.transform="translate(-50%,-90px)"}
+  function show(p){el.classList.remove("spin");el.style.transition="none";el.style.opacity=p;el.style.transform="translate(-50%,"+(p*90-90)+"px) rotate("+(p*300)+"deg)"}
+  function hide(){el.classList.remove("spin");el.style.transition="transform .2s,opacity .2s";el.style.opacity=0;el.style.transform="translate(-50%,-90px)"}
   function modal(){return !document.getElementById("ayuda").hidden||!document.getElementById("guia").hidden}
   document.addEventListener("touchstart",function(e){
     y0=null;if(busy||modal()||e.touches.length!==1)return;
@@ -348,12 +429,12 @@ tree();draw();view();
     var dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
     if(dy<=0||Math.abs(dx)>dy){dyc=0;hide();return}
     dyc=dy;var p=Math.min(dy/T,1);
-    show(p,p>=1?"↑ Suelta para actualizar":"↓ Baja para actualizar");
+    show(p);
   },{passive:true});
   function fin(){
     if(y0===null)return;y0=null;
     if(dyc>=T){
-      busy=true;show(1,"Actualizando…");
+      busy=true;show(1);el.style.transform="translate(-50%,0)";el.classList.add("spin");
       var go=function(){location.reload()};
       try{
         if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
