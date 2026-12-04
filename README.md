@@ -64,7 +64,7 @@ Los acordes viven en la lista `FAM` dentro de `index.html`. Cada acorde es un no
 ["Mayor", "0 2 2 1 0 0"]   // 0 = traste de la raíz, x = no tocar, -1 = un traste antes
 ```
 
-Para agregar uno, añádelo a su familia y, si quieres, inclúyelo en un grupo de la lista `GR`. Si cambias archivos, sube el número de versión de la caché en `sw.js` (`acordes-v3` → `acordes-v4`) para que los teléfonos reciban la actualización.
+Para agregar uno, añádelo a su familia y, si quieres, inclúyelo en un grupo de la lista `GR`. Si cambias archivos, sube el número de versión de la caché en `sw.js` (`acordes-v4` → `acordes-v5`) para que los teléfonos reciban la actualización.
 
 ## Archivos
 
