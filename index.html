@@ -32,6 +32,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <div id="bar">
   <button class="btn" id="tog" aria-expanded="true">✕ Ocultar</button>
   <div class="t"><b id="nm"></b><small id="rt"></small></div>
+  <button class="btn" id="guiabtn" aria-label="Guía: cómo leer y por qué funciona">📖</button>
   <button class="btn" id="helpbtn" aria-label="Ayuda: instalar como app">?</button>
   <button class="btn" id="prev" aria-label="Anterior">◀</button>
   <button class="btn" id="next" aria-label="Siguiente">▶</button>
@@ -104,6 +105,116 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* Instalada como app en iPhone: iOS difumina la franja bajo la barra de estado; bajamos el contenido para que no quede borroso */
 @media (display-mode: standalone){body{padding-top:calc(env(safe-area-inset-top) + 22px)}}
 </style>
+<style>
+#bar{flex-wrap:wrap;row-gap:6px}
+#tog{margin-right:auto}
+#bar .t{order:5;flex:1 0 100%;display:flex;align-items:baseline;gap:8px;min-width:0}
+#bar .t b{display:inline;flex:0 0 auto;max-width:60%}
+#bar .t small{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#guiabtn{padding:10px 0;width:40px;min-width:40px;text-align:center}
+@media (max-width:360px){#guiabtn{width:36px;min-width:36px}}
+#guia{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#guia[hidden]{display:none}
+#guia .sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 16px 22px;max-height:92dvh;overflow-y:auto;-webkit-user-select:text;user-select:text}
+#guia .gh{position:sticky;top:-14px;z-index:1;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:4px 0 6px}
+#guia h2{margin:0;font-size:20px}
+#gu-x{background:var(--chip);border-radius:50%;width:36px;height:36px;font-size:15px}
+#guia .intro{color:var(--mut);font-size:14px;margin:2px 0 8px}
+#guia details{border-top:1px solid var(--chip)}
+#guia summary{padding:13px 2px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+#guia summary::-webkit-details-marker{display:none}
+#guia summary::after{content:"▸";color:var(--acc)}
+#guia details[open] summary::after{content:"▾"}
+#guia .bd{padding:0 2px 12px;font-size:15px}
+#guia .bd p{margin:0 0 8px}
+#guia ul{margin:0 0 8px;padding-left:20px}
+#guia li{margin-bottom:6px}
+#guia .ex{background:var(--chip);border-radius:12px;padding:10px 12px;margin:6px 0 10px}
+#guia a{color:var(--acc);font-weight:600;word-break:break-all}
+#guia .dr,#guia .dw{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+#guia .dr{background:var(--acc)}
+#guia .dw{background:var(--dot)}
+.nt{width:100%;border-collapse:collapse;font-size:14px;text-align:center;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.nt th,.nt td{padding:4px 2px;border-bottom:1px solid var(--chip)}
+.nt th{color:var(--mut);font-weight:600;font-size:12px}
+.nt td:first-child{color:var(--mut)}
+.nt .mu{color:var(--mut)}
+#gu-ok{width:100%;background:var(--acc);color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:16px;margin-top:12px}
+</style>
+<div id="guia" hidden role="dialog" aria-modal="true" aria-labelledby="gu-t">
+ <div class="sheet">
+  <div class="gh"><h2 id="gu-t">Guía rápida</h2><button id="gu-x" aria-label="Cerrar">✕</button></div>
+  <p class="intro">Toca un tema para abrirlo. Si ya sabes guitarra, salta directo a lo que necesites.</p>
+
+  <details open><summary>Cómo leer el diagrama</summary><div class="bd"><ul>
+   <li>Las líneas verticales son las cuerdas: la <b>6ª</b> (la más grave y gruesa) a la izquierda y la <b>1ª</b> (la más aguda) a la derecha.</li>
+   <li>Las líneas horizontales son los trastes. Cada punto es un dedo.</li>
+   <li><span class="dr"></span> El punto naranja es la <b>nota raíz</b>: la que da nombre al acorde. La <b>R</b> marca en qué traste va.</li>
+   <li><b>✕</b> sobre una cuerda: no la toques.</li>
+   <li>La barra gris es una <b>cejilla</b>: un solo dedo (casi siempre el índice) presiona varias cuerdas en el mismo traste.</li>
+   <li>Los números de abajo son los trastes <i>relativos</i> a la raíz: 0 es el traste de la raíz, 2 es dos trastes más arriba y −1 es uno antes.</li>
+  </ul></div></details>
+
+  <details><summary>Por qué puedes moverlo por todo el mástil</summary><div class="bd">
+   <p>Estas formas no usan cuerdas al aire: todas las notas las presionan tus dedos. Si deslizas la forma un traste hacia el cuerpo de la guitarra, <b>todas</b> las notas suben un semitono a la vez y la distancia entre ellas no cambia. Por eso sigue siendo el mismo tipo de acorde (un mayor sigue siendo mayor); solo cambia la nota desde la que empieza.</p>
+   <div class="ex">Ejemplo: la forma <b>Mayor</b> con la raíz en la 6ª cuerda es <b>F</b> en el traste 1, <b>G</b> en el 3 y <b>A</b> en el 5. Misma forma, tres acordes.</div>
+   <p>Así que con una sola forma tienes ese acorde en las 12 notas.</p>
+  </div></details>
+
+  <details><summary>Cómo saber qué acorde estás tocando</summary><div class="bd">
+   <p>Mira qué nota queda en la cuerda del punto naranja, en el traste donde pusiste la <b>R</b>. Esa es la raíz. Luego añade el tipo (Mayor, menor, 7…).</p>
+   <div id="notas"></div>
+   <div class="ex">Ejemplo: forma Mayor con raíz en la 5ª cuerda, en el traste 3 → nota C → <b>C mayor</b>.</div>
+   <p>El <b>#</b> es un sostenido (la nota entre dos). En el traste 12 todo se repite una octava más arriba.</p>
+  </div></details>
+
+  <details><summary>Las tres familias: raíz en 6ª, 5ª y 4ª</summary><div class="bd">
+   <p>Dan los mismos acordes; solo cambia dónde está la raíz. Elige la que te deje la mano más cerca de donde estás tocando.</p>
+   <ul>
+    <li><b>6ª (forma E):</b> la más grave y llena.</li>
+    <li><b>5ª (forma A):</b> deja libre la 6ª cuerda; muy cómoda para cambiar de acorde.</li>
+    <li><b>4ª (forma D):</b> usa solo cuerdas agudas; suena ligera, buena para tocar arriba en el mástil.</li>
+   </ul>
+  </div></details>
+
+  <details><summary>Qué significa cada tipo de acorde</summary><div class="bd"><ul>
+   <li><b>Mayor:</b> brillante y estable.</li>
+   <li><b>menor:</b> más oscuro o triste.</li>
+   <li><b>5 (power):</b> solo raíz y quinta; ni alegre ni triste, ideal con distorsión.</li>
+   <li><b>sus2 / sus4:</b> suspendidos; abiertos, ni mayor ni menor, y piden resolver.</li>
+   <li><b>7:</b> tensión que pide ir a otro acorde (blues, rock).</li>
+   <li><b>maj7:</b> suave y soñador (jazz, bossa).</li>
+   <li><b>m7:</b> menor suave, muy usado en soul y jazz.</li>
+   <li><b>m7b5:</b> tenso, típico del jazz.</li>
+   <li><b>dim7:</b> muy tenso y simétrico; la misma forma sirve cada 3 trastes.</li>
+   <li><b>aug:</b> aumentado, misterioso e inquieto; la misma forma sirve cada 4 trastes.</li>
+   <li><b>6 / m6:</b> dulces, de sonido clásico.</li>
+   <li><b>9:</b> un 7 con más color (funk, jazz).</li>
+   <li><b>7#9:</b> el “acorde de Hendrix”: tenso y sucio.</li>
+   <li><b>Jazz:</b> versiones de cuatro notas sin cuerdas graves, para acompañar ligero.</li>
+  </ul></div></details>
+
+  <details><summary>Consejos para la mano</summary><div class="bd"><ul>
+   <li><b>Cejilla:</b> usa el lado del dedo, justo antes del traste (no encima del metal). Si suena sucio, ajusta la posición antes de apretar más.</li>
+   <li><b>Cuerdas con ✕:</b> no las toques, o apágalas rozándolas con la yema de otro dedo.</li>
+   <li><b>Practica moviendo la mano completa</b>, no dedo por dedo. De eso se trata.</li>
+  </ul></div></details>
+
+  <details><summary>Ejercicio de 1 minuto</summary><div class="bd"><ul>
+   <li>Elige <b>Raíz en 6ª → Mayor</b>.</li>
+   <li>Tócalo con la R en el traste 1, luego en el 3 y luego en el 5, deslizando la mano sin cambiar la forma.</li>
+   <li>Cambia a <b>menor</b> y compara cómo suena.</li>
+   <li>Repite con la raíz en la 5ª cuerda.</li>
+  </ul></div></details>
+
+  <details><summary>Acerca de esta app</summary><div class="bd">
+   <p>Código abierto con licencia MIT: úsala, compártela o hazte tu propia copia.</p>
+   <p><a href="https://github.com/AbrahamS10/Chords" target="_blank" rel="noopener">github.com/AbrahamS10/Chords</a></p>
+  </div></details>
+
+  <button id="gu-ok">Cerrar</button>
+ </div>
+</div>
 <script>
 var FAM=[
  {title:"Raíz en 6ª cuerda",sub:"forma E",root:0,items:[
@@ -214,6 +325,25 @@ st.addEventListener("touchend",function(e){
 },{passive:true});
 document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
 tree();draw();view();
+(function(){
+  var g=document.getElementById("guia"),N=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  var cs=[["6ª",4],["5ª",9],["4ª",2]],h='<table class="nt"><tr><th>Traste</th>';
+  cs.forEach(function(c){h+="<th>Cuerda "+c[0]+"</th>"});h+="</tr>";
+  for(var f=0;f<=12;f++){
+    h+="<tr><td>"+(f===0?"al aire":f)+"</td>";
+    cs.forEach(function(c){var n=N[(c[1]+f)%12];h+="<td"+(n.length>1?' class="mu"':"")+">"+n+"</td>"});
+    h+="</tr>";
+  }
+  document.getElementById("notas").innerHTML=h+"</table>";
+  function abrir(){g.hidden=false}
+  function cerrar(){g.hidden=true}
+  document.getElementById("guiabtn").onclick=abrir;
+  document.getElementById("gu-x").onclick=cerrar;
+  document.getElementById("gu-ok").onclick=cerrar;
+  g.addEventListener("click",function(e){if(e.target===g)cerrar()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!g.hidden)cerrar()});
+})();
+
 (function(){
   var K="acordes-ayuda-vista",ay=document.getElementById("ayuda");
   function tab(ios){

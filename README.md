@@ -25,6 +25,7 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 2. Elige el grupo y el acorde (Básicos, Sus, Séptimas, Sextas y novenas, Jazz).
 3. Usa **◀ ▶** o desliza el dedo sobre el diagrama para pasar al siguiente acorde.
 4. **✕ Ocultar** esconde el árbol otra vez para ver el acorde en pantalla completa.
+5. **📖** abre una guía opcional (cómo leer el diagrama, por qué la forma se puede mover por el mástil, cómo nombrar el acorde y qué significa cada tipo). **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
 
 ### Cómo leer el diagrama
 
