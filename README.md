@@ -21,10 +21,10 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 
 ## Cómo usarla
 
-1. Elige la **raíz**: 6ª, 5ª o 4ª cuerda.
+1. Toca **☰ Acordes** para abrir el árbol (al entrar está oculto y se ve el acorde en grande). Elige la **raíz**: 6ª, 5ª o 4ª cuerda.
 2. Elige el grupo y el acorde (Básicos, Sus, Séptimas, Sextas y novenas, Jazz).
 3. Usa **◀ ▶** o desliza el dedo sobre el diagrama para pasar al siguiente acorde.
-4. **✕ Ocultar** esconde el árbol para ver el acorde en pantalla completa.
+4. **✕ Ocultar** esconde el árbol otra vez para ver el acorde en pantalla completa.
 
 ### Cómo leer el diagrama
 
@@ -64,7 +64,7 @@ Los acordes viven en la lista `FAM` dentro de `index.html`. Cada acorde es un no
 ["Mayor", "0 2 2 1 0 0"]   // 0 = traste de la raíz, x = no tocar, -1 = un traste antes
 ```
 
-Para agregar uno, añádelo a su familia y, si quieres, inclúyelo en un grupo de la lista `GR`. Si cambias archivos, sube el número de versión de la caché en `sw.js` (`acordes-v2` → `acordes-v3`) para que los teléfonos reciban la actualización.
+Para agregar uno, añádelo a su familia y, si quieres, inclúyelo en un grupo de la lista `GR`. Si cambias archivos, sube el número de versión de la caché en `sw.js` (`acordes-v3` → `acordes-v4`) para que los teléfonos reciban la actualización.
 
 ## Archivos
 

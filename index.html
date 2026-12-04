@@ -122,7 +122,7 @@ FAM.forEach(function(fm){
     if(l.length){fm.groups.push([g[0],l]);l.forEach(function(it){fm.flat.push(it)})}
   });
 });
-var S={f:0,i:0,open:0,show:true};
+var S={f:0,i:0,open:0,show:false};
 function parse(s){return s.split(" ").map(function(v){return v==="x"?"x":parseInt(v,10)})}
 function barre(f){
   var z=[],i;for(i=0;i<6;i++)if(f[i]===0)z.push(i);
