@@ -21,20 +21,23 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 
 ## Cómo usarla
 
-1. Toca **☰ Acordes** para abrir el panel. Al entrar está oculto y todo cerrado: abre solo lo que quieras. Tiene dos modos:
-   - **Por forma:** raíz en 6ª, 5ª o 4ª cuerda → grupo (Básicos, Sus, Séptimas, Sextas y novenas, Jazz) → acorde.
-   - **Por escala:** elige la nota y la escala o modo, y verás sus 7 acordes en triada y en séptima.
-   - **Pentatónica:** las 5 cajas de la pentatónica menor o mayor en cualquier nota, con la forma de acorde móvil que encierra cada una.
-2. Con **◀ ▶** (o deslizando el dedo sobre el diagrama) pasas al siguiente acorde. En **Por escala** avanzan al siguiente grado de la escala.
-3. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar.
+1. Toca **☰** para abrir el menú (al entrar está oculto y cerrado). Tiene 5 pestañas:
+   - **Formas:** raíz en 6ª, 5ª o 4ª cuerda → grupo (Básicos, Sus, Séptimas, Sextas y novenas, Jazz) → acorde.
+   - **Escalas:** elige la nota y la escala o modo y verás sus 7 acordes en triada y en séptima. Útil para componer.
+   - **Pentatónica:** las 5 cajas, la relación con las formas CAGED y las **notas azules** (blue notes) en azul.
+   - **Buscar:** elige nota + tipo (por ejemplo *Am7*) y ve directo a ese acorde. Útil para sacar canciones.
+   - **Progresión:** arma tu secuencia con **＋** o carga una famosa (I–V–vi–IV, blues de 12 compases, ii–V–I…) y tócala en bucle con BPM y metrónomo. Útil para practicar y componer.
+2. Con **◀ ▶** (o deslizando el dedo sobre el diagrama) pasas al acorde anterior o siguiente.
+3. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar (nada suena si solo tocas el diagrama).
 4. **✕ Ocultar** esconde el panel para ver el acorde en pantalla completa.
-5. **📖** abre una guía opcional (cómo leer el diagrama, por qué la forma se puede mover por el mástil, cómo nombrar el acorde, escalas y modos, y qué significa cada tipo). **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
+5. **📖** abre una guía opcional, y cada pestaña tiene un enlace **ⓘ** que salta directo a la sección que explica esa parte. **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
+6. La app **recuerda** dónde te quedaste y tu progresión en el teléfono. La guía tiene un botón para restablecerla.
 
 ### Pentatónica
 
-La escala pentatónica (menor: 1 ♭3 4 5 ♭7, mayor: 1 2 3 5 6) se toca en **5 cajas** que cubren todo el mástil. Las notas del acorde (raíz, 3ª y 5ª) están dentro de la escala, así que **cada caja encierra una de las 5 formas móviles de acorde** (C, A, G, E y D, el sistema CAGED). La app dibuja la caja y resalta esa forma: punto naranja = raíz, puntos oscuros = notas del acorde, círculos vacíos = resto de la escala. **🔊 Acorde** toca la forma y **🎶 Escala** toca la caja de grave a agudo. Todo se repite 12 trastes más arriba. Las formas C y G solo aparecen en esta vista; E, A y D son las mismas de los demás modos.
+La escala pentatónica (menor: 1 ♭3 4 5 ♭7, mayor: 1 2 3 5 6) se toca en **5 cajas** que cubren todo el mástil. Las notas del acorde (raíz, 3ª y 5ª) están dentro de la escala, así que **cada caja encierra una de las 5 formas móviles de acorde** (C, A, G, E y D, el sistema CAGED). La app dibuja la caja y resalta esa forma: punto naranja = raíz, puntos oscuros = notas del acorde, círculos vacíos = resto de la escala. **🔊 Acorde** toca la forma y **🎶 Escala** toca la caja de grave a agudo. Las **notas azules** (♭5 en la menor, ♭3 en la mayor) se dibujan en azul y suenan en *Escala*; se pueden ocultar. Todo se repite 12 trastes más arriba. Las formas C y G solo aparecen en esta vista; E, A y D son las mismas de los demás modos.
 
-### Por escala
+### Escalas
 
 Escalas y modos incluidos: Mayor (Jónico), Dórico, Frigio, Lidio, Mixolidio, Menor natural (Eólico), Locrio, Menor armónica y Menor melódica, en las 12 notas. Cada grado muestra su triada y su séptima, con el traste ya calculado. **Cuerda de la raíz** decide en qué forma se dibuja (en *Auto* usa la más cercana al inicio del mástil).
 
