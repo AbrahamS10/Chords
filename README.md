@@ -21,12 +21,17 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 
 ## Cómo usarla
 
-1. Toca **☰ Acordes** para abrir el árbol (al entrar está oculto y se ve el acorde en grande). Elige la **raíz**: 6ª, 5ª o 4ª cuerda.
-2. Elige el grupo y el acorde (Básicos, Sus, Séptimas, Sextas y novenas, Jazz).
-3. Usa **◀ ▶** o desliza el dedo sobre el diagrama para pasar al siguiente acorde.
-4. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar.
-5. **✕ Ocultar** esconde el árbol otra vez para ver el acorde en pantalla completa.
-6. **📖** abre una guía opcional (cómo leer el diagrama, por qué la forma se puede mover por el mástil, cómo nombrar el acorde y qué significa cada tipo). **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
+1. Toca **☰ Acordes** para abrir el panel. Al entrar está oculto y todo cerrado: abre solo lo que quieras. Tiene dos modos:
+   - **Por forma:** raíz en 6ª, 5ª o 4ª cuerda → grupo (Básicos, Sus, Séptimas, Sextas y novenas, Jazz) → acorde.
+   - **Por escala:** elige la nota y la escala o modo, y verás sus 7 acordes en triada y en séptima.
+2. Con **◀ ▶** (o deslizando el dedo sobre el diagrama) pasas al siguiente acorde. En **Por escala** avanzan al siguiente grado de la escala.
+3. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar.
+4. **✕ Ocultar** esconde el panel para ver el acorde en pantalla completa.
+5. **📖** abre una guía opcional (cómo leer el diagrama, por qué la forma se puede mover por el mástil, cómo nombrar el acorde, escalas y modos, y qué significa cada tipo). **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
+
+### Por escala
+
+Escalas y modos incluidos: Mayor (Jónico), Dórico, Frigio, Lidio, Mixolidio, Menor natural (Eólico), Locrio, Menor armónica y Menor melódica, en las 12 notas. Cada grado muestra su triada y su séptima, con el traste ya calculado. **Cuerda de la raíz** decide en qué forma se dibuja (en *Auto* usa la más cercana al inicio del mástil).
 
 ### Cómo leer el diagrama
 
@@ -36,13 +41,13 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 - ✕ = cuerda que no se toca.
 - Los números bajo el diagrama son los trastes relativos a la raíz (`0` = traste de la raíz, `-1` = uno antes).
 
-## Acordes incluidos (36)
+## Acordes incluidos (47 formas)
 
 | Raíz | Acordes |
 |---|---|
-| 6ª cuerda (forma E) | Mayor, menor, 7, m7, maj7, 6, m6, 9, sus4, 5, 7 jazz, m7 jazz, maj7 jazz, m7b5 |
-| 5ª cuerda (forma A) | Mayor, menor, 7, m7, maj7, 6, m6, sus2, sus4, 9, 7#9, m7b5, dim7, aug, 5 |
-| 4ª cuerda (forma D) | Mayor, menor, 7, m7, maj7, sus4, dim7 |
+| 6ª cuerda (forma E) | Mayor, menor, dim, 7, m7, maj7, m7b5, m(maj7), maj7#5, 6, m6, 9, sus4, 5, 7 jazz, m7 jazz, maj7 jazz |
+| 5ª cuerda (forma A) | Mayor, menor, dim, aug, 7, m7, maj7, m7b5, dim7, m(maj7), maj7#5, 6, m6, 9, 7#9, sus2, sus4, 5 |
+| 4ª cuerda (forma D) | Mayor, menor, dim, aug, 7, m7, maj7, m7b5, dim7, m(maj7), maj7#5, sus4 |
 
 Para saber qué acorde estás tocando (la app también te lo dice al elegir el traste), la nota se lee en la cuerda raíz: en la 6ª, traste 1 = F, 3 = G, 5 = A, 7 = B, 8 = C, 10 = D, 12 = E; en la 5ª, traste 2 = B, 3 = C, 5 = D, 7 = E, 8 = F, 10 = G, 12 = A.
 
