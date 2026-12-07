@@ -572,7 +572,9 @@ function treePent(){
   KEYS.forEach(function(k,n){h+='<button class="chip'+(n===PS.k?" on":"")+'" data-pk="'+n+'">'+k[0]+'</button>'});
   h+='</div><div class="lbl">Tipo</div><div class="chips">';
   [["menor","Pentatónica menor"],["mayor","Pentatónica mayor"]].forEach(function(t){h+='<button class="chip'+(PS.t===t[0]?" on":"")+'" data-pt="'+t[0]+'">'+t[1]+'</button>'});
-  h+='</div><div class="lbl">Caja (posición en el mástil)</div><div class="chips">';
+  h+='</div>';
+  h+='<div class="lbl">Nota azul (blues)</div><div class="chips"><button class="chip'+(PS.bl?" on":"")+'" data-bl="1">'+'<span class="db"></span> Notas azules · '+(PS.t==="menor"?"♭5":"♭3")+'</button></div>';
+  h+='<div class="lbl">Caja (posición en el mástil)</div><div class="chips">';
   var keep=PS.b;
   for(i=0;i<5;i++){PS.b=i;var q=pentInfo();h+='<button class="chip'+(keep===i?" on":"")+'" data-pb="'+i+'">Caja '+(i+1)+' <small>tr. '+q.lo+'–'+q.mx+'</small></button>'}
   PS.b=keep;
@@ -580,7 +582,6 @@ function treePent(){
   h+='</div><div class="lbl">Forma de acorde dentro de la caja (<span style="text-transform:none">'+nm+'</span>)</div><div class="chips">';
   P.matches.forEach(function(m,n){h+='<button class="chip'+(PS.s===n?" on":"")+'" data-ps="'+n+'">Forma '+m.n+(m.r>=12?' (+12)':'')+'</button>'});
   h+='<button class="chip'+(PS.s===-1?" on":"")+'" data-ps="-1">Ninguna</button></div>';
-  h+='<div class="lbl">Nota azul (blues)</div><div class="chips"><button class="chip'+(PS.bl?" on":"")+'" data-bl="1">'+'<span class="db"></span> Notas azules · '+(PS.t==="menor"?"♭5":"♭3")+'</button></div>';
   h+='<p class="nts"><span class="dr"></span> raíz · <span class="dw"></span> nota del acorde · ○ otra nota de la escala'+(PS.bl?' · <span class="db"></span> nota azul':'')+'</p>';
   return h;
 }
