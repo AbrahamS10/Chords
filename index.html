@@ -59,6 +59,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .gh2 small{text-transform:none;letter-spacing:0;font-weight:400}
 .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 5px}
 .nts{margin:8px 0 0;font-size:14px}
+body[data-mode=pent] #ctl .row:first-child{display:none}
+.chip small{font-size:11px;opacity:.75;font-weight:400}
+.dr,.dw{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+.dr{background:var(--acc)}
+.dw{background:var(--dot)}
 .crow{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
 .crow.h{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
 .crow.h span{text-align:center}
@@ -214,6 +219,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
    </ul>
   </div></details>
 
+  <details><summary>Pentatónica: cajas y acordes móviles</summary><div class="bd">
+   <p>La escala pentatónica tiene solo 5 notas: la <b>menor</b> es 1 ♭3 4 5 ♭7 y la <b>mayor</b> es 1 2 3 5 6. Es la base de casi todos los solos de rock y blues.</p>
+   <p>En el mástil se toca en <b>5 cajas</b>: la misma forma de notas, desplazada. Juntas cubren todo el mástil sin huecos. La Caja 1 empieza en la nota raíz de la 6ª cuerda; las demás empiezan en la siguiente nota de la escala.</p>
+   <div class="ex"><b>La relación con los acordes:</b> las notas del acorde (raíz, 3ª y 5ª) están dentro de la escala, así que cada caja <i>encierra</i> una de las 5 formas móviles de acorde (las formas C, A, G, E y D, llamadas CAGED). Tocas el acorde y, sin mover la mano, improvisas con las notas de su caja.</div>
+   <ul>
+    <li>Abre <b>☰ Acordes → Pentatónica</b>, elige la nota, menor o mayor, y la caja.</li>
+    <li>El punto naranja es la raíz, los puntos oscuros son las notas del acorde y los círculos vacíos son el resto de la escala.</li>
+    <li><b>Forma de acorde dentro de la caja</b> cambia qué forma se resalta (E, A, D incluidas en esta app; C y G solo en esta vista).</li>
+    <li><b>🔊 Acorde</b> toca esa forma y <b>🎶 Escala</b> toca la caja de grave a agudo.</li>
+    <li>Todo se repite 12 trastes más arriba. La pentatónica menor de La y la mayor de Do comparten las mismas notas: son escalas relativas.</li>
+   </ul>
+  </div></details>
+
   <details><summary>Qué significa cada tipo de acorde</summary><div class="bd"><ul>
    <li><b>Mayor:</b> brillante y estable.</li>
    <li><b>menor:</b> más oscuro o triste.</li>
@@ -315,6 +333,16 @@ var SUF={"Mayor":"","menor":"m","dim":"dim","aug":"aug","maj7":"maj7","7":"7","m
 var TRI={"4,7":"Mayor","3,7":"menor","3,6":"dim","4,8":"aug"};
 var SEP={"4,7,11":"maj7","4,7,10":"7","3,7,10":"m7","3,6,10":"m7b5","3,6,9":"dim7","3,7,11":"m(maj7)","4,8,11":"maj7#5"};
 var SS={k:0,m:0,d:0,t:"tri",p:-1},SCH=null;
+var PT={menor:{n:"menor",iv:[0,3,5,7,10],lt:[0,2,3,4,6],ch:"m",q:"m"},mayor:{n:"mayor",iv:[0,2,4,7,9],lt:[0,1,2,4,5],ch:"",q:"M"}};
+var PS={k:9,t:"menor",b:0,s:0};
+function famShape(k,name){for(var i=0;i<FAM[k].flat.length;i++)if(FAM[k].flat[i][0]===name)return parse(FAM[k].flat[i][1])}
+var SHP=[
+ {n:"E",k:0,M:famShape(0,"Mayor"),m:famShape(0,"menor")},
+ {n:"A",k:1,M:famShape(1,"Mayor"),m:famShape(1,"menor")},
+ {n:"D",k:2,M:famShape(2,"Mayor"),m:famShape(2,"menor")},
+ {n:"C",k:1,M:parse("x 0 -1 -3 -2 -3"),m:parse("x 0 -2 -3 -2 x")},
+ {n:"G",k:0,M:parse("0 -1 -3 -3 -3 0"),m:parse("0 -2 -3 -3 0 0")}
+];
 function parse(s){return s.split(" ").map(function(v){return v==="x"?"x":parseInt(v,10)})}
 function barre(f){
   var z=[],i;for(i=0;i<6;i++)if(f[i]===0)z.push(i);
@@ -377,6 +405,82 @@ function applyScale(){
   SCH={f:c.k,i:c.i,R:c.r,name:ch.name,ctx:roman(SS.d,tq)+" · "+KEYS[SS.k][0]+" "+SCALES[SS.m][0]+" · raíz en la "+FN[c.k]+(r.fb?" (no hay forma en la "+FN[SS.p]+")":"")};
   draw();
 }
+function pentBox(rootPc,t,k){
+  var iv=PT[t].iv,sc=iv.map(function(x){return (rootPc+x)%12});
+  var f0=((rootPc-4)%12+12)%12,seq=[40+f0+iv[k]],n,j,fr;
+  for(n=1;n<12;n++){var prev=seq[n-1],d=(((sc[(k+n)%5]-prev)%12)+12)%12;seq.push(prev+(d||12))}
+  function frets(){var o=[];for(j=0;j<6;j++)o.push([seq[2*j]-OPEN[j],seq[2*j+1]-OPEN[j]]);return o}
+  function rng(o){var lo=99,hi=-1;o.forEach(function(a){a.forEach(function(f){if(f<lo)lo=f;if(f>hi)hi=f})});return [lo,hi]}
+  fr=frets();
+  while(rng(fr)[0]<0){seq=seq.map(function(x){return x+12});fr=frets()}
+  if(rng(fr)[1]>19&&rng(fr)[0]>=12){seq=seq.map(function(x){return x-12});fr=frets()}
+  return {fr:fr,seq:seq};
+}
+function pentInfo(){
+  var rootPc=KEYS[PS.k][1],bx=pentBox(rootPc,PS.t,PS.b),set={},mn=99,mx=-1,lo=99,matches=[],q=PT[PS.t].q;
+  bx.fr.forEach(function(a,j){a.forEach(function(f){set[j+":"+f]=1;if(f>0&&f<mn)mn=f;if(f>mx)mx=f;if(f<lo)lo=f})});
+  SHP.forEach(function(s){
+    var f=s[q],m=0;f.forEach(function(v){if(v!=="x"&&v<m)m=v});
+    var base=((rootPc-OPENPC[s.k])%12+12)%12;
+    [base,base+12].forEach(function(r){
+      if(r<-m||r>22)return;
+      var ok=true,pos=[];
+      f.forEach(function(v,i){if(v==="x")return;if(!set[i+":"+(r+v)])ok=false;pos.push([i,r+v])});
+      if(ok)matches.push({n:s.n,r:r,pos:pos});
+    });
+  });
+  var sel=PS.s>=0&&matches[PS.s]?matches[PS.s]:null,ovl={},pos=[];
+  if(sel)pos=sel.pos;
+  else if(PS.s>=0){
+    var tones=[0,PT[PS.t].iv[1]===2?4:3,7];
+    bx.fr.forEach(function(a,j){a.forEach(function(f){if(tones.indexOf(((OPEN[j]+f-rootPc)%12+12)%12)>=0)pos.push([j,f])})});
+  }
+  pos.forEach(function(p){ovl[p[0]+":"+p[1]]=1});
+  var chord=pos.map(function(p){return OPEN[p[0]]+p[1]}).sort(function(a,b){return a-b});
+  return {bx:bx,set:set,mn:mn,mx:mx,lo:lo,rootPc:rootPc,matches:matches,sel:sel,ovl:ovl,hasOvl:PS.s>=0,chord:chord,seq:bx.seq};
+}
+function svgBox(P){
+  var X0=24,G=14.4,T=28,R=21,N=5,i,w=Math.max(1,P.mn);
+  if(P.mx-w>4)w=P.mx-4;
+  var cx=function(k){return X0+k*G},cy=function(f){return T+(f-w+.5)*R};
+  var o='<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="caja de la escala pentatónica">';
+  for(i=0;i<=N;i++)o+='<line x1="'+cx(0)+'" x2="'+cx(5)+'" y1="'+(T+i*R)+'" y2="'+(T+i*R)+'" stroke="var(--line)" stroke-width="'+(i===0&&w===1?2.6:1)+'"/>';
+  for(i=0;i<6;i++)o+='<line x1="'+cx(i)+'" x2="'+cx(i)+'" y1="'+T+'" y2="'+(T+N*R)+'" stroke="var(--line)" stroke-width="'+(1+(5-i)*.12)+'"/>';
+  for(i=0;i<5;i++)o+='<text x="9" y="'+(T+(i+.5)*R+3.5)+'" text-anchor="middle" font-size="9" fill="var(--mut)">'+(w+i)+'</text>';
+  P.bx.fr.forEach(function(a,j){a.forEach(function(f){
+    var y=f===0?19:cy(f),root=((OPEN[j]+f)%12)===P.rootPc,inO=P.ovl[j+":"+f];
+    if(root)o+='<circle cx="'+cx(j)+'" cy="'+y+'" r="'+(f===0?5:6.2)+'" fill="var(--acc)"/>';
+    else if(!P.hasOvl||inO)o+='<circle cx="'+cx(j)+'" cy="'+y+'" r="'+(f===0?5:6.2)+'" fill="var(--dot)"/>';
+    else o+='<circle cx="'+cx(j)+'" cy="'+y+'" r="'+(f===0?4.2:5.2)+'" fill="none" stroke="var(--dot)" stroke-width="1.8"/>';
+  })});
+  return o+'</svg>';
+}
+function drawPent(){
+  var P=pentInfo(),k=KEYS[PS.k],t=PT[PS.t],nm=k[0];
+  document.getElementById("draw").innerHTML=svgBox(P);
+  document.getElementById("nums").textContent=t.iv.map(function(x,n){return spell(k[2]+t.lt[n],(k[1]+x)%12)}).join("  ");
+  document.getElementById("nm").textContent=nm+" pent. "+t.n;
+  document.getElementById("rt").textContent="Caja "+(PS.b+1)+" · tr. "+P.lo+"–"+P.mx+(P.sel?" · forma "+P.sel.n:"");
+  document.body.dataset.mode="pent";
+  document.getElementById("strum").textContent="🔊 Acorde";
+  document.getElementById("arp").textContent="🎶 Escala";
+}
+function treePent(){
+  var h='<div class="lbl">Nota raíz</div><div class="chips">',i;
+  KEYS.forEach(function(k,n){h+='<button class="chip'+(n===PS.k?" on":"")+'" data-pk="'+n+'">'+k[0]+'</button>'});
+  h+='</div><div class="lbl">Tipo</div><div class="chips">';
+  [["menor","Pentatónica menor"],["mayor","Pentatónica mayor"]].forEach(function(t){h+='<button class="chip'+(PS.t===t[0]?" on":"")+'" data-pt="'+t[0]+'">'+t[1]+'</button>'});
+  h+='</div><div class="lbl">Caja (posición en el mástil)</div><div class="chips">';
+  var keep=PS.b;
+  for(i=0;i<5;i++){PS.b=i;var q=pentInfo();h+='<button class="chip'+(keep===i?" on":"")+'" data-pb="'+i+'">Caja '+(i+1)+' <small>tr. '+q.lo+'–'+q.mx+'</small></button>'}
+  PS.b=keep;
+  var P=pentInfo(),nm=KEYS[PS.k][0]+PT[PS.t].ch;
+  h+='</div><div class="lbl">Forma de acorde dentro de la caja (<span style="text-transform:none">'+nm+'</span>)</div><div class="chips">';
+  P.matches.forEach(function(m,n){h+='<button class="chip'+(PS.s===n?" on":"")+'" data-ps="'+n+'">Forma '+m.n+(m.r>=12?' (+12)':'')+'</button>'});
+  h+='<button class="chip'+(PS.s===-1?" on":"")+'" data-ps="-1">Ninguna</button></div>';
+  h+='<p class="nts"><span class="dr"></span> raíz · <span class="dw"></span> nota del acorde · ○ otra nota de la escala</p>';
+  return h;
+}
 function treeForma(){
   var h="";
   FAM.forEach(function(fm,k){
@@ -424,11 +528,12 @@ function treeEscala(){
   return h+'</div>';
 }
 function tree(){
-  var h='<div class="seg2"><button data-mode="forma" class="'+(S.mode==="forma"?"on":"")+'">Por forma</button><button data-mode="escala" class="'+(S.mode==="escala"?"on":"")+'">Por escala</button></div>';
-  h+=S.mode==="escala"?treeEscala():treeForma();
+  var h='<div class="seg2"><button data-mode="forma" class="'+(S.mode==="forma"?"on":"")+'">Por forma</button><button data-mode="escala" class="'+(S.mode==="escala"?"on":"")+'">Por escala</button><button data-mode="pent" class="'+(S.mode==="pent"?"on":"")+'">Pentatónica</button></div>';
+  h+=S.mode==="escala"?treeEscala():S.mode==="pent"?treePent():treeForma();
   document.getElementById("panel").innerHTML=h;
 }
 function draw(){
+  if(S.mode==="pent"){drawPent();return}
   var fm=FAM[S.f],it=fm.flat[S.i],f=parse(it[1]);
   document.getElementById("draw").innerHTML=svg(f,fm.root);
   document.getElementById("nums").textContent=f.join("  ");
@@ -441,7 +546,8 @@ function view(){
   t.setAttribute("aria-expanded",S.show);
 }
 function go(d){
-  if(S.mode==="escala"){SS.d=(SS.d+d+7)%7;applyScale()}
+  if(S.mode==="pent"){PS.b=(PS.b+d+5)%5;PS.s=0;draw()}
+  else if(S.mode==="escala"){SS.d=(SS.d+d+7)%7;applyScale()}
   else{var n=FAM[S.f].flat.length;S.i=(S.i+d+n)%n;draw()}
   tree();
   var c=document.querySelector(".chip.on");if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest"});
@@ -449,6 +555,10 @@ function go(d){
 document.getElementById("panel").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b||b.disabled)return;
   var d=b.dataset;
+  if(d.pk!==undefined){PS.k=+d.pk;PS.s=0;draw();tree();return}
+  if(d.pt){PS.t=d.pt;PS.s=0;draw();tree();return}
+  if(d.pb!==undefined){PS.b=+d.pb;PS.s=0;draw();tree();return}
+  if(d.ps!==undefined){PS.s=+d.ps;draw();tree();return}
   if(d.mode){S.mode=d.mode;if(S.mode==="escala")applyScale();else draw();tree();return}
   if(d.k!==undefined){SS.k=+d.k;applyScale();tree();return}
   if(d.m!==undefined){SS.m=+d.m;applyScale();tree();return}
@@ -473,6 +583,10 @@ document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);if
 var OPEN=[40,45,50,55,59,64],NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],R=3,AC=null,BUF={};
 function curShape(){var fm=FAM[S.f],it=fm.flat[S.i];return {fm:fm,it:it,f:parse(it[1])}}
 function upd(){
+  document.body.dataset.mode=S.mode;
+  if(S.mode==="pent")return;
+  document.getElementById("strum").textContent="🔊 Rasgueo";
+  document.getElementById("arp").textContent="🎶 Arpegio";
   var c=curShape(),m=0;
   c.f.forEach(function(v){if(v!=="x"&&v<m)m=v});
   var lo=-m;if(R<lo)R=lo;if(R>15)R=15;
@@ -512,11 +626,13 @@ function pluckBuf(c,midi){
 }
 function sonar(modo){
   var c=ctxA();if(!c)return;
-  var cs=curShape(),notes=[],bufs=[];
-  cs.f.forEach(function(v,i){if(v!=="x")notes.push(OPEN[i]+R+v)});
+  var notes=[],bufs=[],pent=S.mode==="pent";
+  if(pent){var P=pentInfo();notes=(modo==="arp"?P.seq:P.chord).slice()}
+  else curShape().f.forEach(function(v,i){if(v!=="x")notes.push(OPEN[i]+R+v)});
+  if(!notes.length)return;
   notes.forEach(function(m){bufs.push(pluckBuf(c,m))});
   var go=function(){
-    var step=modo==="arp"?0.28:0.05,t0=c.currentTime+0.06,vol=0.6/Math.sqrt(notes.length);
+    var run=pent&&modo==="arp",step=run?0.2:modo==="arp"?0.28:0.05,t0=c.currentTime+0.06,vol=run?0.4:0.6/Math.sqrt(notes.length);
     bufs.forEach(function(b,j){
       var src=c.createBufferSource(),gn=c.createGain();
       src.buffer=b;gn.gain.value=vol*(0.92+0.08*Math.random());
