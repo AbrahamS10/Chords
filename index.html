@@ -282,6 +282,9 @@ body[data-mode=pent] #addp{display:none}
     <li><b>Cuerda de la raíz</b> decide en qué forma se dibuja (6ª, 5ª o 4ª). En <b>Auto</b> usa la más cercana al inicio del mástil.</li>
     <li>Números romanos: mayúscula = mayor, minúscula = menor, ° = disminuido, + = aumentado. ♭ o ♯ indican que ese grado está bajado o subido respecto a la escala mayor.</li>
     <li><b>Para componer:</b> los acordes de una misma escala suenan bien juntos. Elige 3 o 4 y ya tienes una canción.</li>
+    <li><b>La escala en el mástil:</b> toca el botón con ese nombre. La escala se toca en <b>7 posiciones</b> (3 notas por cuerda), una por cada nota de la escala, y juntas cubren todo el mástil; se repite igual 12 trastes más arriba. Eliges la posición con los botones por traste.</li>
+    <li><b>Los modos cambian la forma:</b> aunque Do mayor y Re dórico usan las mismas notas, la raíz (naranja) cae en otro lugar de la caja. Cambia de modo y verás cómo se mueve la raíz y qué acorde se forma a su alrededor.</li>
+    <li><b>Resaltar un acorde:</b> elige un grado (I, ii, iii…) y las notas de su triada se rodean con un círculo rojo dentro de la caja, para ver cómo se relacionan acorde y escala. 🔊 Acorde lo toca y 🎶 Escala toca la caja completa.</li>
    </ul>
   </div></details>
 
@@ -324,6 +327,7 @@ body[data-mode=pent] #addp{display:none}
    <ul>
     <li>Pestaña <b>Progresión</b>: con <b>＋</b> añades el acorde que estás viendo. También hay unas 95 progresiones ya hechas, agrupadas por estilo y región (pop, jazz, blues, flamenco, Latinoamérica, Brasil, Caribe, África, Asia, Europa…), en la tonalidad que elijas. Son esquemas típicos de cada estilo, no canciones exactas.</li>
     <li>Toca un acorde de la lista para verlo; así revisas cada paso.</li>
+    <li><b>Toda la progresión se puede mover por el mástil:</b> elige la <b>zona</b> (Baja, Media, Alta, Muy alta) y los acordes se reacomodan ahí, sin cambiar la progresión. Con <b>↻ Otra posición</b> cambias solo el acorde seleccionado a otra forma o a otro lugar del mástil.</li>
     <li><b>▶</b> la toca en bucle. <b>BPM</b> es la velocidad y <b>Beats</b> cuántos tiempos dura cada acorde. El <b>metrónomo</b> marca el pulso.</li>
     <li>Para practicar: empieza lento (60 BPM), cambia de acorde sin parar aunque falle, y sube de velocidad poco a poco.</li>
     <li>Para componer: prueba cambiar el orden, o cambia un acorde mayor por su menor para oír cómo cambia el ánimo.</li>
@@ -480,7 +484,7 @@ var LET=["C","D","E","F","G","A","B"],NAT=[0,2,4,5,7,9,11],OPENPC=[4,9,2],FN=["6
 var SUF={"Mayor":"","menor":"m","dim":"dim","aug":"aug","maj7":"maj7","7":"7","m7":"m7","m7b5":"m7♭5","dim7":"dim7","m(maj7)":"m(maj7)","maj7#5":"maj7♯5"};
 var TRI={"4,7":"Mayor","3,7":"menor","3,6":"dim","4,8":"aug"};
 var SEP={"4,7,11":"maj7","4,7,10":"7","3,7,10":"m7","3,6,10":"m7b5","3,6,9":"dim7","3,7,11":"m(maj7)","4,8,11":"maj7#5"};
-var SS={k:0,m:0,d:0,t:"tri",p:-1},SCH=null;
+var SS={k:0,m:0,d:0,t:"tri",p:-1,v:"acordes",b:0,tr:0},SCH=null;
 var PT={menor:{n:"menor",iv:[0,3,5,7,10],lt:[0,2,3,4,6],ch:"m",q:"m"},mayor:{n:"mayor",iv:[0,2,4,7,9],lt:[0,1,2,4,5],ch:"",q:"M"}};
 var PS={k:9,t:"menor",b:0,s:0,bl:true};
 var SUF2={"Mayor":"","menor":"m","dim":"dim","aug":"aug","maj7":"maj7","7":"7","m7":"m7","m7b5":"m7♭5","dim7":"dim7","m(maj7)":"m(maj7)","maj7#5":"maj7♯5","5":"5","sus2":"sus2","sus4":"sus4","6":"6","m6":"m6","9":"9","7#9":"7♯9","7 jazz":"7 (jazz)","m7 jazz":"m7 (jazz)","maj7 jazz":"maj7 (jazz)"};
@@ -488,7 +492,8 @@ var QORD=["Mayor","menor","7","m7","maj7","5","sus2","sus4","6","m6","9","7#9","
 var QLIST=QORD.filter(function(q){return FAM.some(function(fm){return fm.flat.some(function(it){return it[0]===q})})});
 var BS={k:9,q:"menor",p:0};
 var LSTEP={0:0,1:1,2:1,3:2,4:2,5:3,6:4,7:4,8:5,9:5,10:6,11:6};
-var PR={list:[],bpm:90,beats:4,metro:true,idx:0,playing:false,timer:null,t:0,key:0,mode:"M"};
+var PR={list:[],bpm:90,beats:4,metro:true,idx:0,playing:false,timer:null,t:0,key:0,mode:"M",zone:0};
+var ZONES=[["Auto",0],["Baja",3],["Media",7],["Alta",10],["Muy alta",13]];
 var PRESETS={
  M:[["Pop · I–V–vi–IV","Pop y rock",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[5,"Mayor"]]],
     ["Pop · vi–IV–I–V","Pop y rock",[[9,"menor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"]]],
@@ -689,6 +694,50 @@ function pentBox(rootPc,t,k){
   if(rng(fr)[1]>19&&rng(fr)[0]>=12){seq=seq.map(function(x){return x-12});fr=frets()}
   return {fr:fr,seq:seq};
 }
+function scaleBoxes(k,m){
+  var rootPc=KEYS[k][1],iv=SCALES[m][1],sc=iv.map(function(x){return (rootPc+x)%12}),out=[];
+  for(var b=0;b<7;b++){
+    var f0=((sc[b]-4)%12+12)%12,seq=[40+f0],n,j,fr;
+    for(n=1;n<18;n++){var prev=seq[n-1],d=(((sc[(b+n)%7]-prev)%12)+12)%12;seq.push(prev+(d||12))}
+    var frets=function(){var o=[];for(j=0;j<6;j++)o.push([seq[3*j]-OPEN[j],seq[3*j+1]-OPEN[j],seq[3*j+2]-OPEN[j]]);return o};
+    var rng=function(o){var lo=99,hi=-1;o.forEach(function(a){a.forEach(function(x){if(x<lo)lo=x;if(x>hi)hi=x})});return [lo,hi]};
+    fr=frets();
+    while(rng(fr)[0]<0){seq=seq.map(function(x){return x+12});fr=frets()}
+    if(rng(fr)[1]>19&&rng(fr)[0]>=12){seq=seq.map(function(x){return x-12});fr=frets()}
+    var r=rng(fr);out.push({b:b,fr:fr,seq:seq,lo:r[0],hi:r[1]});
+  }
+  out.sort(function(a,c){return a.lo-c.lo||a.b-c.b});
+  return out;
+}
+function scaleInfo(){
+  var rootPc=KEYS[SS.k][1],iv=SCALES[SS.m][1],sc=iv.map(function(x){return (rootPc+x)%12});
+  var bxs=scaleBoxes(SS.k,SS.m),bx=bxs[Math.min(SS.b,6)],ovl={},ring=[];
+  var td=SS.tr>=0?SS.tr:0,tones=[sc[td],sc[(td+2)%7],sc[(td+4)%7]];
+  var mn=99,mx=-1;
+  bx.fr.forEach(function(a,j){a.forEach(function(f){
+    if(f>0&&f<mn)mn=f;if(f>mx)mx=f;
+    if(tones.indexOf((OPEN[j]+f)%12)>=0){if(SS.tr>=0)ovl[j+":"+f]=1;ring.push([j,f])}
+  })});
+  var chord=[];
+  for(var j=0;j<6;j++){var fs=ring.filter(function(p){return p[0]===j}).map(function(p){return p[1]}).sort(function(a,b){return a-b});if(fs.length)chord.push(OPEN[j]+fs[0])}
+  return {bx:{fr:bx.fr},dmn:mn===99?1:mn,dmx:mx,blue:[],rootPc:rootPc,ovl:ovl,hasOvl:SS.tr>=0,chord:chord,seq:bx.seq.slice(),lo:bx.lo,hi:bx.hi,pos:bxs.indexOf(bx)+1,td:td};
+}
+function drawScale(){
+  var P=scaleInfo(),k=KEYS[SS.k],iv=SCALES[SS.m][1];
+  document.getElementById("draw").innerHTML=svgBox(P);
+  var ns=[];for(var i=0;i<7;i++)ns.push(spell(k[2]+i,(k[1]+iv[i])%12));
+  document.getElementById("nums").textContent=ns.join("  ");
+  var ch=SS.tr>=0?schord(SS.k,SS.m,SS.tr,"tri"):null;
+  var lg='';
+  if(ch)lg+='<span><i style="border:2px solid #ff4040;width:12px;height:12px;box-sizing:border-box"></i>Acorde '+ch.name+'</span>';
+  lg+='<span><i style="background:#ff8a1e"></i>Raíz</span><span><i style="background:#e8dbc0"></i>Escala</span>';
+  document.getElementById("leg").innerHTML=lg;
+  document.getElementById("nm").textContent=k[0]+" "+SCALES[SS.m][0];
+  document.getElementById("rt").textContent="Posición "+P.pos+" de 7 · tr. "+P.lo+"–"+P.hi+(ch?" · "+ch.name:"");
+  document.body.dataset.mode="pent";
+  document.getElementById("strum").textContent="🔊 Acorde";
+  document.getElementById("arp").textContent="🎶 Escala";
+}
 function pentInfo(){
   var rootPc=KEYS[PS.k][1],bx=pentBox(rootPc,PS.t,PS.b),set={},mn=99,mx=-1,lo=99,matches=[],q=PT[PS.t].q;
   bx.fr.forEach(function(a,j){a.forEach(function(f){set[j+":"+f]=1;if(f>0&&f<mn)mn=f;if(f>mx)mx=f;if(f<lo)lo=f})});
@@ -808,13 +857,38 @@ function treeBuscar(){
   return h+'</div><p class="nts">Elige la posición más cercana a donde ya tienes la mano. Con − y + puedes moverlo por el mástil.</p>';
 }
 function pName(off,q,k){return spell(KEYS[k][2]+LSTEP[off],(KEYS[k][1]+off)%12)+SUF2[q]}
+function itemQP(it){return {q:FAM[it.f].flat[it.i][0],pc:(OPENPC[it.f]+it.R)%12}}
+function pickVoice(c,prev){
+  var b=c[0],tgt=PR.zone>0?ZONES[PR.zone][1]:null;
+  c.forEach(function(x){
+    if(tgt!==null){var dx=Math.abs(x.r-tgt),db=Math.abs(b.r-tgt);if(dx<db||(dx===db&&prev!==null&&Math.abs(x.r-prev)<Math.abs(b.r-prev)))b=x}
+    else if(prev!==null&&Math.abs(x.r-prev)<Math.abs(b.r-prev))b=x;
+  });
+  return b;
+}
+function revoice(){
+  var was=PR.playing;pStop();var prev=null;
+  PR.list.forEach(function(it){
+    var z=itemQP(it),c=allCands(z.q,z.pc);if(!c.length)return;
+    var b=pickVoice(c,prev);prev=b.r;it.f=b.k;it.i=b.i;it.R=b.r;
+  });
+  if(PR.list.length)pShow(Math.min(PR.idx,PR.list.length-1),false);else tree();
+  toast("Posición: "+ZONES[PR.zone][0]+(PR.zone?" (cerca del traste "+ZONES[PR.zone][1]+")":""));
+}
+function altVoice(){
+  var it=PR.list[PR.idx];if(!it)return;
+  var z=itemQP(it),c=allCands(z.q,z.pc).filter(function(x,n,a){return a.findIndex(function(y){return y.k===x.k&&y.i===x.i&&y.r===x.r})===n});
+  if(c.length<2){toast("Solo hay una posición para este acorde");return}
+  var n=c.findIndex(function(x){return x.k===it.f&&x.i===it.i&&x.r===it.R});
+  var nx=c[(n+1)%c.length];it.f=nx.k;it.i=nx.i;it.R=nx.r;
+  pShow(PR.idx,true);toast("Posición "+(((n+1)%c.length)+1)+" de "+c.length+" · raíz en la "+FN[nx.k]+", traste "+nx.r);
+}
 function loadPreset(n){
   var p=PRESETS[PR.mode][n];if(!p)return;
   pStop();PR.list=[];var prev=null;
   p[2].forEach(function(e){
     var c=allCands(e[1],(KEYS[PR.key][1]+e[0])%12);if(!c.length)return;
-    var b=c[0];
-    if(prev!==null)c.forEach(function(x){if(Math.abs(x.r-prev)<Math.abs(b.r-prev))b=x});
+    var b=pickVoice(c,prev);
     prev=b.r;PR.list.push({f:b.k,i:b.i,R:b.r,name:pName(e[0],e[1],PR.key)});
   });
   PR.idx=0;toast("Cargada: "+p[0]);
@@ -826,7 +900,10 @@ function treeProg(){
   else{
     h+='<div class="chips">';
     PR.list.forEach(function(it,n){h+='<span class="pi"><button class="chip'+(n===PR.idx?" on":"")+'" data-pn="'+n+'">'+esc(it.name)+'</button><button class="x" data-pd="'+n+'" aria-label="Quitar '+esc(it.name)+'">✕</button></span>'});
-    h+='</div><div class="chips" style="margin-top:8px"><button class="chip" data-pclr="1">Borrar todo</button></div>';
+    h+='</div><div class="chips" style="margin-top:8px"><button class="chip" data-palt="1">↻ Otra posición de este acorde</button><button class="chip" data-pclr="1">Borrar todo</button></div>';
+    h+='<div class="lbl">Zona del mástil para toda la progresión</div><div class="chips">';
+    ZONES.forEach(function(z,n){h+='<button class="chip'+(PR.zone===n?" on":"")+'" data-pzone="'+n+'">'+z[0]+'</button>'});
+    h+='</div><p class="nts">Los acordes se pueden tocar en cualquier parte del mástil: elige la zona y toda la progresión se reacomoda ahí, o cambia un acorde con ↻.</p>';
   }
   h+='<div class="lbl">Pulsos por acorde y metrónomo</div><div class="chips">';
   [2,4].forEach(function(b){h+='<button class="chip'+(PR.beats===b?" on":"")+'" data-pbt="'+b+'">'+b+' pulsos</button>'});
@@ -886,7 +963,7 @@ function pPlay(){
   if(c.state==="running")pStep();else c.resume().then(pStep,pStep);
 }
 function save(){
-  try{localStorage.setItem(KS,JSON.stringify({mode:S.mode,f:S.f,i:S.i,R:R,SS:SS,PS:PS,BS:BS,PR:{list:PR.list,bpm:PR.bpm,beats:PR.beats,metro:PR.metro,key:PR.key,mode:PR.mode}}))}catch(e){}
+  try{localStorage.setItem(KS,JSON.stringify({mode:S.mode,f:S.f,i:S.i,R:R,SS:SS,PS:PS,BS:BS,PR:{list:PR.list,bpm:PR.bpm,beats:PR.beats,metro:PR.metro,key:PR.key,mode:PR.mode,zone:PR.zone}}))}catch(e){}
 }
 function load(){
   try{
@@ -895,13 +972,13 @@ function load(){
     if(["forma","escala","pent","buscar","prog"].indexOf(j.mode)>=0)S.mode=j.mode;
     if(ok(j.f,0,2)&&ok(j.i,0,FAM[j.f].flat.length-1)){S.f=j.f;S.i=j.i}
     if(ok(j.R,0,15))R=j.R;
-    var a=j.SS||{};if(ok(a.k,0,11))SS.k=a.k;if(ok(a.m,0,SCALES.length-1))SS.m=a.m;if(ok(a.d,0,6))SS.d=a.d;if(a.t==="tri"||a.t==="sep")SS.t=a.t;if(ok(a.p,-1,2))SS.p=a.p;
+    var a=j.SS||{};if(ok(a.k,0,11))SS.k=a.k;if(ok(a.m,0,SCALES.length-1))SS.m=a.m;if(ok(a.d,0,6))SS.d=a.d;if(a.t==="tri"||a.t==="sep")SS.t=a.t;if(ok(a.p,-1,2))SS.p=a.p;if(a.v==="acordes"||a.v==="mastil")SS.v=a.v;if(ok(a.b,0,6))SS.b=a.b;if(ok(a.tr,-1,6))SS.tr=a.tr;
     a=j.PS||{};if(ok(a.k,0,11))PS.k=a.k;if(a.t==="menor"||a.t==="mayor")PS.t=a.t;if(ok(a.b,0,4))PS.b=a.b;if(ok(a.s,-1,5))PS.s=a.s;if(typeof a.bl==="boolean")PS.bl=a.bl;
     a=j.BS||{};if(ok(a.k,0,11))BS.k=a.k;if(QLIST.indexOf(a.q)>=0)BS.q=a.q;if(ok(a.p,0,20))BS.p=a.p;
     a=j.PR||{};
     if(Array.isArray(a.list))PR.list=a.list.filter(function(x){return x&&ok(x.f,0,2)&&ok(x.i,0,FAM[x.f].flat.length-1)&&ok(x.R,0,15)&&typeof x.name==="string"}).slice(0,64).map(function(x){return {f:x.f,i:x.i,R:x.R,name:x.name.slice(0,24)}});
     if(ok(a.bpm,40,220))PR.bpm=a.bpm;if(a.beats===2||a.beats===4)PR.beats=a.beats;if(typeof a.metro==="boolean")PR.metro=a.metro;
-    if(ok(a.key,0,11))PR.key=a.key;if(a.mode==="M"||a.mode==="m")PR.mode=a.mode;
+    if(ok(a.zone,0,4))PR.zone=a.zone;if(ok(a.key,0,11))PR.key=a.key;if(a.mode==="M"||a.mode==="m")PR.mode=a.mode;
   }catch(e){}
 }
 function treeForma(){
@@ -931,13 +1008,21 @@ function treeForma(){
   return h;
 }
 function treeEscala(){
-  var h=info("g-esc","¿Qué son las escalas y los modos?")+'<div class="lbl">Nota raíz</div><div class="chips">',i;
+  var h=info("g-esc","¿Qué son las escalas y los modos?")+'<div class="chips" style="margin-bottom:6px"><button class="chip'+(SS.v==="acordes"?" on":"")+'" data-sv="acordes">Acordes de la escala</button><button class="chip'+(SS.v==="mastil"?" on":"")+'" data-sv="mastil">La escala en el mástil</button></div><div class="lbl">Nota raíz</div><div class="chips">',i;
   KEYS.forEach(function(k,n){h+='<button class="chip'+(n===SS.k?" on":"")+'" data-k="'+n+'">'+k[0]+'</button>'});
   h+='</div><div class="lbl">Escala o modo</div><div class="chips">';
   SCALES.forEach(function(sc,n){h+='<button class="chip'+(n===SS.m?" on":"")+'" data-m="'+n+'">'+sc[0]+'</button>'});
   var iv=SCALES[SS.m][1],ns=[];
   for(i=0;i<7;i++)ns.push(spell(KEYS[SS.k][2]+i,(KEYS[SS.k][1]+iv[i])%12));
   h+='</div><p class="nts"><b>Notas:</b> '+ns.join(" · ")+'</p>';
+  if(SS.v==="mastil"){
+    var bxs=scaleBoxes(SS.k,SS.m);
+    h+='<div class="lbl">Posición en el mástil (de grave a agudo)</div><div class="chips">';
+    bxs.forEach(function(b,n){h+='<button class="chip'+(n===SS.b?" on":"")+'" data-sb="'+n+'">'+(n+1)+' · tr. '+b.lo+'–'+b.hi+'</button>'});
+    h+='</div><div class="lbl">Resaltar el acorde de un grado</div><div class="chips"><button class="chip'+(SS.tr<0?" on":"")+'" data-str="-1">Ninguno</button>';
+    for(i=0;i<7;i++){var t3=schord(SS.k,SS.m,i,"tri");h+='<button class="chip'+(SS.tr===i?" on":"")+'" data-str="'+i+'">'+roman(i,t3.tri)+' '+(t3.name||"")+'</button>'}
+    return h+'</div><p class="nts">Las 7 posiciones cubren todo el mástil: se repite igual 12 trastes más arriba. Cambia de modo y verás cómo cambian las formas aunque las notas sean las mismas.</p>';
+  }
   h+='<div class="lbl">Acordes de la escala</div><div class="crow h"><span>Grado</span><span>Triada</span><span>Séptima</span></div>';
   for(i=0;i<7;i++){
     var tr=schord(SS.k,SS.m,i,"tri"),sp=schord(SS.k,SS.m,i,"sep");
@@ -961,6 +1046,7 @@ function tree(){
 }
 function draw(){
   if(S.mode==="pent"){drawPent();return}
+  if(S.mode==="escala"&&SS.v==="mastil"){drawScale();return}
   var fm=FAM[S.f],it=fm.flat[S.i],f=parse(it[1]);
   document.getElementById("draw").innerHTML=svg(f,fm.root);
   document.getElementById("nums").textContent=f.join("  ");
@@ -975,6 +1061,7 @@ function view(){
 }
 function go(d){
   if(S.mode==="pent"){PS.b=(PS.b+d+5)%5;PS.s=0;draw()}
+  else if(S.mode==="escala"&&SS.v==="mastil"){SS.b=(SS.b+d+7)%7;draw()}
   else if(S.mode==="escala"){SS.d=(SS.d+d+7)%7;applyScale()}
   else{var n=FAM[S.f].flat.length;S.i=(S.i+d+n)%n;draw()}
   tree();
@@ -984,6 +1071,11 @@ document.getElementById("panel").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b||b.disabled)return;
   var d=b.dataset;
   if(d.bl){PS.bl=!PS.bl;draw();tree();return}
+  if(d.sv){SS.v=d.sv;if(d.sv==="acordes")applyScale();else draw();updTrans();tree();return}
+  if(d.sb!==undefined){SS.b=+d.sb;draw();tree();return}
+  if(d.str!==undefined){SS.tr=+d.str;draw();tree();return}
+  if(d.pzone!==undefined){PR.zone=+d.pzone;revoice();return}
+  if(d.palt){altVoice();return}
   if(d.pk!==undefined){PS.k=+d.pk;PS.s=0;draw();tree();return}
   if(d.pt){PS.t=d.pt;PS.s=0;draw();tree();return}
   if(d.pb!==undefined){PS.b=+d.pb;PS.s=0;draw();tree();return}
@@ -1093,8 +1185,8 @@ function play(notes,modo,run){
   if(c.state==="running")go();else c.resume().then(go,go);
 }
 function sonar(modo){
-  var notes=[],pent=S.mode==="pent";
-  if(pent){var P=pentInfo();notes=(modo==="arp"?P.seq:P.chord).slice()}
+  var notes=[],sb=S.mode==="escala"&&SS.v==="mastil",pent=S.mode==="pent"||sb;
+  if(pent){var P=sb?scaleInfo():pentInfo();notes=(modo==="arp"?P.seq:P.chord).slice()}
   else curShape().f.forEach(function(v,i){if(v!=="x")notes.push(OPEN[i]+R+v)});
   play(notes,modo,pent&&modo==="arp");
 }
@@ -1108,7 +1200,7 @@ document.getElementById("fp").onclick=function(){R++;upd()};
 document.getElementById("strum").onclick=function(){sonar("strum")};
 document.getElementById("arp").onclick=function(){sonar("arp")};
 document.getElementById("addp").onclick=function(){
-  if(S.mode==="pent")return;
+  if(S.mode==="pent"||(S.mode==="escala"&&SS.v==="mastil"))return;
   if(PR.list.length>=64){toast("La progresión ya tiene 64 acordes");return}
   var nm=curName();PR.list.push({f:S.f,i:S.i,R:R,name:nm});PR.idx=PR.list.length-1;
   updTrans();save();if(S.mode==="prog")tree();
