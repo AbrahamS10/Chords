@@ -21,12 +21,13 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 
 ## Cómo usarla
 
-1. Abajo tienes la barra con 5 pestañas; tócala para abrir sus opciones y tócala otra vez para ocultarlas y ver el mástil completo:
+1. Abajo tienes la barra con 6 pestañas; tócala para abrir sus opciones y tócala otra vez para ocultarlas y ver el mástil completo:
    - **Formas:** raíz en 6ª, 5ª o 4ª cuerda → grupo (Básicos, Sus, Séptimas, Sextas y novenas, Jazz) → acorde.
    - **Escalas:** elige la nota y la escala o modo. Verás sus 7 acordes (triada y séptima) o **la escala en el mástil** en 7 posiciones de 3 notas por cuerda, con el acorde de cualquier grado resaltado. Útil para componer e improvisar.
    - **Pentatónica:** las 5 cajas, la relación con las formas CAGED y las **notas azules** (blue notes) en azul.
    - **Buscar:** elige nota + tipo (por ejemplo *Am7*) y ve directo a ese acorde. Útil para sacar canciones.
-   - **Progresión:** arma tu secuencia con **＋** o carga una de ~95 progresiones típicas de todo el mundo, agrupadas por estilo (pop, jazz, blues, flamenco, ranchera, cumbia, bossa nova, reggae, highlife, J-pop, klezmer, tango…) y tócala en bucle con BPM y metrónomo. Puedes mover toda la progresión a otra **zona del mástil** (baja, media, alta) o cambiar un acorde a otra posición con ↻. Útil para practicar y componer.
+   - **Progresión:** arma tu secuencia con **＋** o carga una de ~95 progresiones típicas de todo el mundo, agrupadas por estilo (pop, jazz, blues, flamenco, modal (Scofield/Miles), ranchera, cumbia, bossa nova, reggae, highlife, J-pop, klezmer, tango…) y tócala en bucle con BPM y metrónomo. Puedes mover toda la progresión a otra **zona del mástil** (baja, media, alta) o cambiar un acorde a otra posición con ↻. Útil para practicar y componer.
+   - **Metrónomo:** compases simples, impares (5/8, 7/8, 9/8, 11/8, 13/8…), del mundo (bulería, aksak, tintal, jhaptal…) y estilos. Agrupación editable (2+2+3, 3+3+2…), acento por pulso, varios compases por ciclo, **dos capas** para polimetría (3×4/4 + 2/4 contra 4×7/8, 5/8 contra 4/4…) y polirritmia (3:2, 4:3, 5:4), subdivisión, cuenta previa, TAP, entrenador de velocidad y compases en silencio. Muestra cada cuánto se realinean las capas.
 2. Con **◀ ▶** (o deslizando el dedo sobre el diagrama) pasas al acorde anterior o siguiente.
 3. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar (nada suena si solo tocas el diagrama).
 4. **✕ Ocultar** esconde el panel para ver el acorde en pantalla completa.
