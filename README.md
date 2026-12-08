@@ -21,7 +21,7 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 
 ## Cómo usarla
 
-1. Toca **☰** para abrir el menú (al entrar está oculto y cerrado). Tiene 5 pestañas:
+1. Abajo tienes la barra con 5 pestañas; tócala para abrir sus opciones y tócala otra vez para ocultarlas y ver el mástil completo:
    - **Formas:** raíz en 6ª, 5ª o 4ª cuerda → grupo (Básicos, Sus, Séptimas, Sextas y novenas, Jazz) → acorde.
    - **Escalas:** elige la nota y la escala o modo y verás sus 7 acordes en triada y en séptima. Útil para componer.
    - **Pentatónica:** las 5 cajas, la relación con las formas CAGED y las **notas azules** (blue notes) en azul.
@@ -30,7 +30,7 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
 2. Con **◀ ▶** (o deslizando el dedo sobre el diagrama) pasas al acorde anterior o siguiente.
 3. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar (nada suena si solo tocas el diagrama).
 4. **✕ Ocultar** esconde el panel para ver el acorde en pantalla completa.
-5. **📖** abre una guía opcional, y cada pestaña tiene un enlace **ⓘ** que salta directo a la sección que explica esa parte. **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
+5. El mástil tiene aspecto de guitarra (madera, trastes, cuerdas) y vibra al sonar. **📖** abre una guía opcional (incluye notas de referencia para afinar), y cada pestaña tiene un enlace **ⓘ** que salta directo a la sección que explica esa parte. **?** muestra cómo instalarla. Ninguna de las dos se abre sola, salvo la de instalación la primera vez.
 6. La app **recuerda** dónde te quedaste y tu progresión en el teléfono. La guía tiene un botón para restablecerla.
 
 ### Pentatónica
