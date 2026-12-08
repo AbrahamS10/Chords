@@ -490,18 +490,58 @@ var BS={k:9,q:"menor",p:0};
 var LSTEP={0:0,1:1,2:1,3:2,4:2,5:3,6:4,7:4,8:5,9:5,10:6,11:6};
 var PR={list:[],bpm:90,beats:4,metro:true,idx:0,playing:false,timer:null,t:0,key:0,mode:"M"};
 var PRESETS={
- M:[["Pop · I–V–vi–IV",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[5,"Mayor"]]],
-    ["50s · I–vi–IV–V",[[0,"Mayor"],[9,"menor"],[5,"Mayor"],[7,"Mayor"]]],
-    ["Rock · I–IV–V",[[0,"Mayor"],[5,"Mayor"],[7,"Mayor"]]],
-    ["Canon · I–V–vi–iii–IV–I–IV–V",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[4,"menor"],[5,"Mayor"],[0,"Mayor"],[5,"Mayor"],[7,"Mayor"]]],
-    ["Jazz · ii–V–I",[[2,"m7"],[7,"7"],[0,"maj7"]]],
-    ["Blues de 12 compases",[[0,"7"],[0,"7"],[0,"7"],[0,"7"],[5,"7"],[5,"7"],[0,"7"],[0,"7"],[7,"7"],[5,"7"],[0,"7"],[7,"7"]]]],
- m:[["Andaluza · i–♭VII–♭VI–V",[[0,"menor"],[10,"Mayor"],[8,"Mayor"],[7,"Mayor"]]],
-    ["Épica · i–♭VI–♭III–♭VII",[[0,"menor"],[8,"Mayor"],[3,"Mayor"],[10,"Mayor"]]],
-    ["i–iv–V",[[0,"menor"],[5,"menor"],[7,"Mayor"]]],
-    ["i–iv–♭VII–♭III",[[0,"menor"],[5,"menor"],[10,"Mayor"],[3,"Mayor"]]],
-    ["Jazz · iiø–V–i",[[2,"m7b5"],[7,"7"],[0,"m7"]]],
-    ["Blues menor de 12 compases",[[0,"m7"],[0,"m7"],[0,"m7"],[0,"m7"],[5,"m7"],[5,"m7"],[0,"m7"],[0,"m7"],[7,"7"],[5,"m7"],[0,"m7"],[7,"7"]]]]
+ M:[["Pop · I–V–vi–IV","Pop y rock",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[5,"Mayor"]]],
+    ["Pop · vi–IV–I–V","Pop y rock",[[9,"menor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"]]],
+    ["Pop · IV–I–V–vi","Pop y rock",[[5,"Mayor"],[0,"Mayor"],[7,"Mayor"],[9,"menor"]]],
+    ["Pop · I–IV–vi–V","Pop y rock",[[0,"Mayor"],[5,"Mayor"],[9,"menor"],[7,"Mayor"]]],
+    ["Pop · I–iii–IV–V","Pop y rock",[[0,"Mayor"],[4,"menor"],[5,"Mayor"],[7,"Mayor"]]],
+    ["50s · I–vi–IV–V","Pop y rock",[[0,"Mayor"],[9,"menor"],[5,"Mayor"],[7,"Mayor"]]],
+    ["Rock · I–IV–V","Pop y rock",[[0,"Mayor"],[5,"Mayor"],[7,"Mayor"]]],
+    ["Rock · I–♭VII–IV","Pop y rock",[[0,"Mayor"],[10,"Mayor"],[5,"Mayor"]]],
+    ["Rock · I–♭VII–IV–I","Pop y rock",[[0,"Mayor"],[10,"Mayor"],[5,"Mayor"],[0,"Mayor"]]],
+    ["Power chords · I5–IV5–V5","Pop y rock",[[0,"5"],[5,"5"],[7,"5"]]],
+    ["Folk · I–IV–I–V","Folk y country",[[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"]]],
+    ["Country · I–IV–I–V–I","Folk y country",[[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"],[0,"Mayor"]]],
+    ["Gospel · I–IV–I–V–IV","Folk y country",[[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"],[5,"Mayor"]]],
+    ["Canon · I–V–vi–iii–IV–I–IV–V","Clásicas y baladas",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[4,"menor"],[5,"Mayor"],[0,"Mayor"],[5,"Mayor"],[7,"Mayor"]]],
+    ["Balada · I–V–vi–iii–IV","Clásicas y baladas",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[4,"menor"],[5,"Mayor"]]],
+    ["Bolero · I–vi–ii–V","Clásicas y baladas",[[0,"Mayor"],[9,"menor"],[2,"menor"],[7,"Mayor"]]],
+    ["Clásica · I–ii–V–I","Clásicas y baladas",[[0,"Mayor"],[2,"menor"],[7,"Mayor"],[0,"Mayor"]]],
+    ["Cadencia plagal · IV–I","Clásicas y baladas",[[5,"Mayor"],[0,"Mayor"]]],
+    ["Cadencia perfecta · V–I","Clásicas y baladas",[[7,"Mayor"],[0,"Mayor"]]],
+    ["Jazz · ii–V–I","Jazz y soul",[[2,"m7"],[7,"7"],[0,"maj7"]]],
+    ["Jazz · I–vi–ii–V","Jazz y soul",[[0,"maj7"],[9,"m7"],[2,"m7"],[7,"7"]]],
+    ["Jazz · iii–VI–ii–V–I","Jazz y soul",[[4,"m7"],[9,"7"],[2,"m7"],[7,"7"],[0,"maj7"]]],
+    ["Jazz · ii–V–I–VI7","Jazz y soul",[[2,"m7"],[7,"7"],[0,"maj7"],[9,"7"]]],
+    ["Bossa · ii–V–I–IV","Jazz y soul",[[2,"m7"],[7,"7"],[0,"maj7"],[5,"maj7"]]],
+    ["Jazz · ii–♭II–I (tritono)","Jazz y soul",[[2,"m7"],[1,"7"],[0,"maj7"]]],
+    ["Soul · I–vi–ii–V7","Jazz y soul",[[0,"maj7"],[9,"m7"],[2,"m7"],[7,"7"]]],
+    ["Funk · I9–IV9","Funk y modal",[[0,"9"],[5,"9"]]],
+    ["Mixolidio · I–♭VII","Funk y modal",[[0,"Mayor"],[10,"Mayor"]]],
+    ["Lidio · I–II","Funk y modal",[[0,"Mayor"],[2,"Mayor"]]],
+    ["Blues de 12 compases","Blues",[[0,"7"],[0,"7"],[0,"7"],[0,"7"],[5,"7"],[5,"7"],[0,"7"],[0,"7"],[7,"7"],[5,"7"],[0,"7"],[7,"7"]]],
+    ["Blues rápido (quick change)","Blues",[[0,"7"],[5,"7"],[0,"7"],[0,"7"],[5,"7"],[5,"7"],[0,"7"],[0,"7"],[7,"7"],[5,"7"],[0,"7"],[7,"7"]]],
+    ["Blues de 8 compases","Blues",[[0,"7"],[7,"7"],[5,"7"],[5,"7"],[0,"7"],[7,"7"],[0,"7"],[7,"7"]]]],
+ m:[["Andaluza · i–♭VII–♭VI–V","Flamenco y modal",[[0,"menor"],[10,"Mayor"],[8,"Mayor"],[7,"Mayor"]]],
+    ["Frigio · i–♭II–i","Flamenco y modal",[[0,"menor"],[1,"Mayor"],[0,"menor"]]],
+    ["Frigio · i–♭II–♭III–♭II","Flamenco y modal",[[0,"menor"],[1,"Mayor"],[3,"Mayor"],[1,"Mayor"]]],
+    ["Dórico · i–IV","Flamenco y modal",[[0,"menor"],[5,"Mayor"]]],
+    ["Dórico · i–♭VII–IV–i","Flamenco y modal",[[0,"menor"],[10,"Mayor"],[5,"Mayor"],[0,"menor"]]],
+    ["Épica · i–♭VI–♭III–♭VII","Pop y rock",[[0,"menor"],[8,"Mayor"],[3,"Mayor"],[10,"Mayor"]]],
+    ["Pop · i–♭VI–♭VII","Pop y rock",[[0,"menor"],[8,"Mayor"],[10,"Mayor"]]],
+    ["Pop · i–♭VII–♭VI–♭VII","Pop y rock",[[0,"menor"],[10,"Mayor"],[8,"Mayor"],[10,"Mayor"]]],
+    ["Pop · i–♭VI–iv–V","Pop y rock",[[0,"menor"],[8,"Mayor"],[5,"menor"],[7,"Mayor"]]],
+    ["Pop · i–v–♭VI–iv","Pop y rock",[[0,"menor"],[7,"menor"],[8,"Mayor"],[5,"menor"]]],
+    ["i–iv–V","Pop y rock",[[0,"menor"],[5,"menor"],[7,"Mayor"]]],
+    ["i–iv–i–V","Pop y rock",[[0,"menor"],[5,"menor"],[0,"menor"],[7,"Mayor"]]],
+    ["i–iv–♭VII–♭III","Pop y rock",[[0,"menor"],[5,"menor"],[10,"Mayor"],[3,"Mayor"]]],
+    ["Metal · i5–♭VI5–♭VII5","Pop y rock",[[0,"5"],[8,"5"],[10,"5"]]],
+    ["Jazz · iiø–V–i","Jazz",[[2,"m7b5"],[7,"7"],[0,"m7"]]],
+    ["Jazz · iiø–V–i–iv","Jazz",[[2,"m7b5"],[7,"7"],[0,"m7"],[5,"m7"]]],
+    ["Jazz · i–iv–V7","Jazz",[[0,"m7"],[5,"m7"],[7,"7"]]],
+    ["Jazz · Andaluza jazz","Jazz",[[0,"m7"],[10,"maj7"],[8,"maj7"],[7,"7"]]],
+    ["Jazz · Hojas de otoño (iv–♭VII–♭III–♭VI–iiø–V–i)","Jazz",[[5,"m7"],[10,"7"],[3,"maj7"],[8,"maj7"],[2,"m7b5"],[7,"7"],[0,"m7"]]],
+    ["Blues menor de 12 compases","Blues",[[0,"m7"],[0,"m7"],[0,"m7"],[0,"m7"],[5,"m7"],[5,"m7"],[0,"m7"],[0,"m7"],[7,"7"],[5,"m7"],[0,"m7"],[7,"7"]]]]
 };
 var KS="acordes-estado-v1";
 function famShape(k,name){for(var i=0;i<FAM[k].flat.length;i++)if(FAM[k].flat[i][0]===name)return parse(FAM[k].flat[i][1])}
@@ -728,7 +768,7 @@ function pName(off,q,k){return spell(KEYS[k][2]+LSTEP[off],(KEYS[k][1]+off)%12)+
 function loadPreset(n){
   var p=PRESETS[PR.mode][n];if(!p)return;
   pStop();PR.list=[];var prev=null;
-  p[1].forEach(function(e){
+  p[2].forEach(function(e){
     var c=allCands(e[1],(KEYS[PR.key][1]+e[0])%12);if(!c.length)return;
     var b=c[0];
     if(prev!==null)c.forEach(function(x){if(Math.abs(x.r-prev)<Math.abs(b.r-prev))b=x});
@@ -753,7 +793,10 @@ function treeProg(){
   h+='</div><div class="chips" style="margin-top:8px">';
   [["M","Mayor"],["m","Menor"]].forEach(function(m){h+='<button class="chip'+(PR.mode===m[0]?" on":"")+'" data-pq2="'+m[0]+'">'+m[1]+'</button>'});
   h+='</div><div class="chips" style="margin-top:8px">';
-  PRESETS[PR.mode].forEach(function(p,n){h+='<button class="chip" data-pp="'+n+'">'+esc(p[0])+'</button>'});
+  var lastc="";
+  PRESETS[PR.mode].forEach(function(p,n){
+    if(p[1]!==lastc){h+='</div><div class="lbl">'+esc(p[1])+'</div><div class="chips">';lastc=p[1]}
+    h+='<button class="chip" data-pp="'+n+'">'+esc(p[0])+'</button>'});
   return h+'</div><p class="nts">Las posiciones se eligen para que la mano se mueva lo menos posible.</p>';
 }
 function pShow(n,sound){
