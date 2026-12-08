@@ -26,7 +26,7 @@ Una vez instalada abre a pantalla completa y funciona sin internet.
    - **Escalas:** elige la nota y la escala o modo y verás sus 7 acordes en triada y en séptima. Útil para componer.
    - **Pentatónica:** las 5 cajas, la relación con las formas CAGED y las **notas azules** (blue notes) en azul.
    - **Buscar:** elige nota + tipo (por ejemplo *Am7*) y ve directo a ese acorde. Útil para sacar canciones.
-   - **Progresión:** arma tu secuencia con **＋** o carga una famosa (I–V–vi–IV, blues de 12 compases, ii–V–I…) y tócala en bucle con BPM y metrónomo. Útil para practicar y componer.
+   - **Progresión:** arma tu secuencia con **＋** o carga una de ~95 progresiones típicas de todo el mundo, agrupadas por estilo (pop, jazz, blues, flamenco, ranchera, cumbia, bossa nova, reggae, highlife, J-pop, klezmer, tango…) y tócala en bucle con BPM y metrónomo. Útil para practicar y componer.
 2. Con **◀ ▶** (o deslizando el dedo sobre el diagrama) pasas al acorde anterior o siguiente.
 3. Con **−** y **+** eliges en qué traste va la raíz; la app muestra el nombre del acorde. Los botones **Rasgueo** y **Arpegio** lo hacen sonar (nada suena si solo tocas el diagrama).
 4. **✕ Ocultar** esconde el panel para ver el acorde en pantalla completa.

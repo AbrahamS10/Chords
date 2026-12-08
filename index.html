@@ -322,7 +322,7 @@ body[data-mode=pent] #addp{display:none}
   <details id="g-prog"><summary>Progresiones y práctica</summary><div class="bd">
    <p>Una <b>progresión</b> es una secuencia de acordes que se repite. Es la base de casi cualquier canción.</p>
    <ul>
-    <li>Pestaña <b>Progresión</b>: con <b>＋</b> añades el acorde que estás viendo. También hay progresiones ya hechas (como I–V–vi–IV) en la tonalidad que elijas.</li>
+    <li>Pestaña <b>Progresión</b>: con <b>＋</b> añades el acorde que estás viendo. También hay unas 95 progresiones ya hechas, agrupadas por estilo y región (pop, jazz, blues, flamenco, Latinoamérica, Brasil, Caribe, África, Asia, Europa…), en la tonalidad que elijas. Son esquemas típicos de cada estilo, no canciones exactas.</li>
     <li>Toca un acorde de la lista para verlo; así revisas cada paso.</li>
     <li><b>▶</b> la toca en bucle. <b>BPM</b> es la velocidad y <b>Beats</b> cuántos tiempos dura cada acorde. El <b>metrónomo</b> marca el pulso.</li>
     <li>Para practicar: empieza lento (60 BPM), cambia de acorde sin parar aunque falle, y sube de velocidad poco a poco.</li>
@@ -499,29 +499,57 @@ var PRESETS={
     ["Rock · I–IV–V","Pop y rock",[[0,"Mayor"],[5,"Mayor"],[7,"Mayor"]]],
     ["Rock · I–♭VII–IV","Pop y rock",[[0,"Mayor"],[10,"Mayor"],[5,"Mayor"]]],
     ["Rock · I–♭VII–IV–I","Pop y rock",[[0,"Mayor"],[10,"Mayor"],[5,"Mayor"],[0,"Mayor"]]],
+    ["Rock épico · I–♭III–♭VII–IV","Pop y rock",[[0,"Mayor"],[3,"Mayor"],[10,"Mayor"],[5,"Mayor"]]],
     ["Power chords · I5–IV5–V5","Pop y rock",[[0,"5"],[5,"5"],[7,"5"]]],
     ["Folk · I–IV–I–V","Folk y country",[[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"]]],
     ["Country · I–IV–I–V–I","Folk y country",[[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"],[0,"Mayor"]]],
     ["Gospel · I–IV–I–V–IV","Folk y country",[[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"],[5,"Mayor"]]],
+    ["Gospel · I–I7–IV–iv–I","Folk y country",[[0,"Mayor"],[0,"7"],[5,"Mayor"],[5,"menor"],[0,"Mayor"]]],
     ["Canon · I–V–vi–iii–IV–I–IV–V","Clásicas y baladas",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[4,"menor"],[5,"Mayor"],[0,"Mayor"],[5,"Mayor"],[7,"Mayor"]]],
     ["Balada · I–V–vi–iii–IV","Clásicas y baladas",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[4,"menor"],[5,"Mayor"]]],
     ["Bolero · I–vi–ii–V","Clásicas y baladas",[[0,"Mayor"],[9,"menor"],[2,"menor"],[7,"Mayor"]]],
     ["Clásica · I–ii–V–I","Clásicas y baladas",[[0,"Mayor"],[2,"menor"],[7,"Mayor"],[0,"Mayor"]]],
     ["Cadencia plagal · IV–I","Clásicas y baladas",[[5,"Mayor"],[0,"Mayor"]]],
     ["Cadencia perfecta · V–I","Clásicas y baladas",[[7,"Mayor"],[0,"Mayor"]]],
+    ["Cadencia rota · V–vi","Clásicas y baladas",[[7,"Mayor"],[9,"menor"]]],
+    ["Círculo de quintas · I–IV–vii°–iii–vi–ii–V–I","Clásicas y baladas",[[0,"Mayor"],[5,"Mayor"],[11,"dim"],[4,"menor"],[9,"menor"],[2,"menor"],[7,"Mayor"],[0,"Mayor"]]],
+    ["Vals / polka · I–V7–I–IV–I–V7–I","Clásicas y baladas",[[0,"Mayor"],[7,"7"],[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"7"],[0,"Mayor"]]],
     ["Jazz · ii–V–I","Jazz y soul",[[2,"m7"],[7,"7"],[0,"maj7"]]],
     ["Jazz · I–vi–ii–V","Jazz y soul",[[0,"maj7"],[9,"m7"],[2,"m7"],[7,"7"]]],
     ["Jazz · iii–VI–ii–V–I","Jazz y soul",[[4,"m7"],[9,"7"],[2,"m7"],[7,"7"],[0,"maj7"]]],
     ["Jazz · ii–V–I–VI7","Jazz y soul",[[2,"m7"],[7,"7"],[0,"maj7"],[9,"7"]]],
-    ["Bossa · ii–V–I–IV","Jazz y soul",[[2,"m7"],[7,"7"],[0,"maj7"],[5,"maj7"]]],
     ["Jazz · ii–♭II–I (tritono)","Jazz y soul",[[2,"m7"],[1,"7"],[0,"maj7"]]],
     ["Soul · I–vi–ii–V7","Jazz y soul",[[0,"maj7"],[9,"m7"],[2,"m7"],[7,"7"]]],
+    ["Disco · vi–ii–V–I","Jazz y soul",[[9,"m7"],[2,"m7"],[7,"7"],[0,"maj7"]]],
+    ["Neo-soul · IV–iii–ii–I","Jazz y soul",[[5,"maj7"],[4,"m7"],[2,"m7"],[0,"maj7"]]],
+    ["Lo-fi · ii–V–I–vi","Jazz y soul",[[2,"m7"],[7,"7"],[0,"maj7"],[9,"m7"]]],
     ["Funk · I9–IV9","Funk y modal",[[0,"9"],[5,"9"]]],
+    ["Funk / blues · I7–IV7","Funk y modal",[[0,"7"],[5,"7"]]],
     ["Mixolidio · I–♭VII","Funk y modal",[[0,"Mayor"],[10,"Mayor"]]],
     ["Lidio · I–II","Funk y modal",[[0,"Mayor"],[2,"Mayor"]]],
     ["Blues de 12 compases","Blues",[[0,"7"],[0,"7"],[0,"7"],[0,"7"],[5,"7"],[5,"7"],[0,"7"],[0,"7"],[7,"7"],[5,"7"],[0,"7"],[7,"7"]]],
     ["Blues rápido (quick change)","Blues",[[0,"7"],[5,"7"],[0,"7"],[0,"7"],[5,"7"],[5,"7"],[0,"7"],[0,"7"],[7,"7"],[5,"7"],[0,"7"],[7,"7"]]],
-    ["Blues de 8 compases","Blues",[[0,"7"],[7,"7"],[5,"7"],[5,"7"],[0,"7"],[7,"7"],[0,"7"],[7,"7"]]]],
+    ["Blues de 8 compases","Blues",[[0,"7"],[7,"7"],[5,"7"],[5,"7"],[0,"7"],[7,"7"],[0,"7"],[7,"7"]]],
+    ["Bossa nova · ii–V–I–IV","Brasil",[[2,"m7"],[7,"7"],[0,"maj7"],[5,"maj7"]]],
+    ["Bossa nova · I–II7–ii–♭II7 (tipo Ipanema)","Brasil",[[0,"maj7"],[2,"7"],[2,"m7"],[1,"7"]]],
+    ["Samba / choro · I–VI7–II7–V7","Brasil",[[0,"Mayor"],[9,"7"],[2,"7"],[7,"7"]]],
+    ["Ranchera / corrido · I–IV–V7–I","México y Latinoamérica",[[0,"Mayor"],[5,"Mayor"],[7,"7"],[0,"Mayor"]]],
+    ["Son jarocho · I–IV–V–IV (tipo La Bamba)","México y Latinoamérica",[[0,"Mayor"],[5,"Mayor"],[7,"Mayor"],[5,"Mayor"]]],
+    ["Cumbia · I–V7–I–IV–V7","México y Latinoamérica",[[0,"Mayor"],[7,"7"],[0,"Mayor"],[5,"Mayor"],[7,"7"]]],
+    ["Joropo / chacarera · I–V7–I–IV–V7–I","México y Latinoamérica",[[0,"Mayor"],[7,"7"],[0,"Mayor"],[5,"Mayor"],[7,"7"],[0,"Mayor"]]],
+    ["Salsa / son cubano · I–IV–V7–IV","México y Latinoamérica",[[0,"Mayor"],[5,"Mayor"],[7,"7"],[5,"Mayor"]]],
+    ["Merengue · I–V7–I–V7","México y Latinoamérica",[[0,"Mayor"],[7,"7"],[0,"Mayor"],[7,"7"]]],
+    ["Bachata / latin pop · vi–IV–I–V","México y Latinoamérica",[[9,"menor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"]]],
+    ["Reggae · I–IV","Caribe y Pacífico",[[0,"Mayor"],[5,"Mayor"]]],
+    ["Reggae · I–V–vi–IV","Caribe y Pacífico",[[0,"Mayor"],[7,"Mayor"],[9,"menor"],[5,"Mayor"]]],
+    ["Calipso / soca · I–IV–V7","Caribe y Pacífico",[[0,"Mayor"],[5,"Mayor"],[7,"7"]]],
+    ["Hawaiano / ragtime · I–VI7–II7–V7","Caribe y Pacífico",[[0,"Mayor"],[9,"7"],[2,"7"],[7,"7"]]],
+    ["Highlife (África Occidental) · I–IV–V","África",[[0,"Mayor"],[5,"Mayor"],[7,"Mayor"]]],
+    ["Soukous / rumba congolesa · I–IV–V–IV","África",[[0,"Mayor"],[5,"Mayor"],[7,"Mayor"],[5,"Mayor"]]],
+    ["Township / mbaqanga · I–IV–I–V","África",[[0,"Mayor"],[5,"Mayor"],[0,"Mayor"],[7,"Mayor"]]],
+    ["J-pop / C-pop · IV–V–iii–vi (Royal Road)","Asia y Medio Oriente",[[5,"maj7"],[7,"7"],[4,"m7"],[9,"m7"]]],
+    ["Bhairav / hijaz / arabesco · I–♭II–I","Asia y Medio Oriente",[[0,"Mayor"],[1,"Mayor"],[0,"Mayor"]]],
+    ["Celta · I–♭VII–I–♭VII (mixolidio)","Europa",[[0,"Mayor"],[10,"Mayor"],[0,"Mayor"],[10,"Mayor"]]]],
  m:[["Andaluza · i–♭VII–♭VI–V","Flamenco y modal",[[0,"menor"],[10,"Mayor"],[8,"Mayor"],[7,"Mayor"]]],
     ["Frigio · i–♭II–i","Flamenco y modal",[[0,"menor"],[1,"Mayor"],[0,"menor"]]],
     ["Frigio · i–♭II–♭III–♭II","Flamenco y modal",[[0,"menor"],[1,"Mayor"],[3,"Mayor"],[1,"Mayor"]]],
@@ -536,12 +564,27 @@ var PRESETS={
     ["i–iv–i–V","Pop y rock",[[0,"menor"],[5,"menor"],[0,"menor"],[7,"Mayor"]]],
     ["i–iv–♭VII–♭III","Pop y rock",[[0,"menor"],[5,"menor"],[10,"Mayor"],[3,"Mayor"]]],
     ["Metal · i5–♭VI5–♭VII5","Pop y rock",[[0,"5"],[8,"5"],[10,"5"]]],
+    ["Romanesca · ♭III–♭VII–i–V","Clásicas y barrocas",[[3,"Mayor"],[10,"Mayor"],[0,"menor"],[7,"Mayor"]]],
+    ["La Folia · i–V–i–♭VII–♭III–♭VII–i–V–i","Clásicas y barrocas",[[0,"menor"],[7,"Mayor"],[0,"menor"],[10,"Mayor"],[3,"Mayor"],[10,"Mayor"],[0,"menor"],[7,"Mayor"],[0,"menor"]]],
+    ["Tercera de Picardía · iv–V–I","Clásicas y barrocas",[[5,"menor"],[7,"Mayor"],[0,"Mayor"]]],
+    ["Disco · i–iv–♭VII–♭III–♭VI–iiø–V","Clásicas y barrocas",[[0,"menor"],[5,"menor"],[10,"Mayor"],[3,"Mayor"],[8,"Mayor"],[2,"m7b5"],[7,"7"]]],
     ["Jazz · iiø–V–i","Jazz",[[2,"m7b5"],[7,"7"],[0,"m7"]]],
     ["Jazz · iiø–V–i–iv","Jazz",[[2,"m7b5"],[7,"7"],[0,"m7"],[5,"m7"]]],
     ["Jazz · i–iv–V7","Jazz",[[0,"m7"],[5,"m7"],[7,"7"]]],
     ["Jazz · Andaluza jazz","Jazz",[[0,"m7"],[10,"maj7"],[8,"maj7"],[7,"7"]]],
     ["Jazz · Hojas de otoño (iv–♭VII–♭III–♭VI–iiø–V–i)","Jazz",[[5,"m7"],[10,"7"],[3,"maj7"],[8,"maj7"],[2,"m7b5"],[7,"7"],[0,"m7"]]],
-    ["Blues menor de 12 compases","Blues",[[0,"m7"],[0,"m7"],[0,"m7"],[0,"m7"],[5,"m7"],[5,"m7"],[0,"m7"],[0,"m7"],[7,"7"],[5,"m7"],[0,"m7"],[7,"7"]]]]
+    ["Jazz manouche · i6–iv6–V7–i6 (Minor Swing)","Jazz",[[0,"m6"],[5,"m6"],[7,"7"],[0,"m6"]]],
+    ["Blues menor de 12 compases","Blues",[[0,"m7"],[0,"m7"],[0,"m7"],[0,"m7"],[5,"m7"],[5,"m7"],[0,"m7"],[0,"m7"],[7,"7"],[5,"m7"],[0,"m7"],[7,"7"]]],
+    ["Tango · i–iv–V7–i","México y Latinoamérica",[[0,"menor"],[5,"menor"],[7,"7"],[0,"menor"]]],
+    ["Vals criollo · i–V7–i–iv–V7–i","México y Latinoamérica",[[0,"menor"],[7,"7"],[0,"menor"],[5,"menor"],[7,"7"],[0,"menor"]]],
+    ["Reggaetón · i–♭VII–♭VI–V","México y Latinoamérica",[[0,"menor"],[10,"Mayor"],[8,"Mayor"],[7,"Mayor"]]],
+    ["Reggae menor · i–iv","África y Caribe",[[0,"m7"],[5,"m7"]]],
+    ["Afrobeat · i7–IV7 (dórico)","África y Caribe",[[0,"m7"],[5,"7"]]],
+    ["Celta · i–♭VII–i–♭III (dórico)","Europa y Oriente",[[0,"menor"],[10,"Mayor"],[0,"menor"],[3,"Mayor"]]],
+    ["Klezmer · i–iv–V7–i","Europa y Oriente",[[0,"menor"],[5,"menor"],[7,"7"],[0,"menor"]]],
+    ["Ojos negros (Rusia) · i–V7–i–iv–V7–i","Europa y Oriente",[[0,"menor"],[7,"7"],[0,"menor"],[5,"menor"],[7,"7"],[0,"menor"]]],
+    ["Tarantella (Italia) · i–V","Europa y Oriente",[[0,"menor"],[7,"Mayor"]]],
+    ["Enka (Japón) · i–iv–V7–i","Europa y Oriente",[[0,"menor"],[5,"menor"],[7,"7"],[0,"menor"]]]]
 };
 var KS="acordes-estado-v1";
 function famShape(k,name){for(var i=0;i<FAM[k].flat.length;i++)if(FAM[k].flat[i][0]===name)return parse(FAM[k].flat[i][1])}
@@ -797,7 +840,7 @@ function treeProg(){
   PRESETS[PR.mode].forEach(function(p,n){
     if(p[1]!==lastc){h+='</div><div class="lbl">'+esc(p[1])+'</div><div class="chips">';lastc=p[1]}
     h+='<button class="chip" data-pp="'+n+'">'+esc(p[0])+'</button>'});
-  return h+'</div><p class="nts">Las posiciones se eligen para que la mano se mueva lo menos posible.</p>';
+  return h+'</div><p class="nts">Son esquemas armónicos típicos de cada estilo, no canciones exactas: cada género tiene muchas variantes. Las posiciones se eligen para que la mano se mueva lo menos posible.</p>';
 }
 function pShow(n,sound){
   var it=PR.list[n];if(!it)return;
