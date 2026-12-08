@@ -94,7 +94,7 @@ body[data-mode=pent] #addp{display:none}
 #stage svg{flex:1 1 0;min-height:0;width:100%;max-width:520px}
 #nums{color:var(--mut);font-size:15px;letter-spacing:.14em;font-variant-numeric:tabular-nums;padding-top:4px}
 </style>
-<div id="stage"><div id="draw" style="flex:1 1 0;min-height:0;width:100%;max-width:520px;display:flex"></div><div id="nums"></div>
+<div id="stage"><div id="draw" style="flex:1 1 0;min-height:0;width:100%;max-width:520px;display:flex"></div><div id="nums"></div><div id="leg"></div>
 <div id="ctl">
   <div class="row">
     <button class="btn" id="fm" aria-label="Un traste hacia abajo">−</button>
@@ -291,8 +291,8 @@ body[data-mode=pent] #addp{display:none}
    <div class="ex"><b>La relación con los acordes:</b> las notas del acorde (raíz, 3ª y 5ª) están dentro de la escala, así que cada caja <i>encierra</i> una de las 5 formas móviles de acorde (las formas C, A, G, E y D, llamadas CAGED). Tocas el acorde y, sin mover la mano, improvisas con las notas de su caja.</div>
    <ul>
     <li>Pestaña <b>Pentatónica</b>: elige la nota, menor o mayor, y la caja.</li>
-    <li>El punto naranja es la raíz, los puntos oscuros son las notas del acorde y los círculos vacíos son el resto de la escala.</li>
-    <li><b>Forma de acorde dentro de la caja</b> cambia qué forma se resalta (E, A, D incluidas en esta app; C y G solo en esta vista).</li>
+    <li><b>Colores:</b> rojo con aro = notas del acorde que elegiste; naranja = raíz de la escala; crema = resto de la escala; azul = nota azul.</li>
+    <li><b>Forma de acorde dentro de la caja:</b> al elegir una (E, A, D, C o G), sus notas se marcan con <b style="color:#ff5a5a">círculos rojos con aro</b>; la raíz del acorde lleva una <b>R</b> blanca. El resto de la caja queda en crema apagado. Debajo del mástil hay una leyenda de colores.</li>
     <li><b>🔊 Acorde</b> toca esa forma y <b>🎶 Escala</b> toca la caja de grave a agudo.</li>
     <li>Todo se repite 12 trastes más arriba. La pentatónica menor de La y la mayor de Do comparten las mismas notas: son escalas relativas.</li>
    </ul>
@@ -440,6 +440,9 @@ body{background:transparent;background-image:none}
 #tog,.btn.pl,.chip.on,#nav button.on svg{box-shadow:none!important;filter:none!important}
 .btn{box-shadow:0 1px 0 rgba(0,0,0,.6)}
 #draw svg{filter:none}
+#leg{display:none;gap:10px 14px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--mut);margin-top:6px}
+body[data-mode=pent] #leg{display:flex}
+#leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 </style>
 <script>
 var FAM=[
@@ -526,7 +529,7 @@ function brd(X0,G,T,R,N,nut,inl,w){
    +'<linearGradient id="fq" x1="0" x2="1"><stop offset="0" stop-color="#7d818a"/><stop offset=".5" stop-color="#eceef2"/><stop offset="1" stop-color="#7d818a"/></linearGradient>'
    +'<radialGradient id="fg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c7a4"/></radialGradient>'
    +'<radialGradient id="rg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#ff7a12"/></radialGradient>'
-   +'<radialGradient id="bu" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#2f7df0"/></radialGradient></defs>';
+   +'<radialGradient id="cr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#e0202c"/></radialGradient><radialGradient id="bu" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#2f7df0"/></radialGradient></defs>';
   var bx=X0-9,bw=5*G+18,H=N*R;
   o+='<rect x="'+bx+'" y="'+T+'" width="'+bw+'" height="'+H+'" rx="2.5" fill="url(#wd)"/>';
   for(i=0;i<9;i++)o+='<rect x="'+(bx+3+i*(bw-6)/8)+'" y="'+T+'" width=".5" height="'+H+'" fill="#000" opacity=".16"/>';
@@ -540,8 +543,8 @@ function brd(X0,G,T,R,N,nut,inl,w){
   return o;
 }
 function dotf(x,y,r,kind){
-  var f=kind==="r"?"url(#rg)":kind==="b"?"url(#bu)":"url(#fg)";
-  var halo=kind==="r"?'<circle cx="'+x+'" cy="'+y+'" r="'+(r+3)+'" fill="#ff8a1e" opacity=".28"/>':kind==="b"?'<circle cx="'+x+'" cy="'+y+'" r="'+(r+3)+'" fill="#4da3ff" opacity=".3"/>':'';
+  var f=kind==="r"?"url(#rg)":kind==="b"?"url(#bu)":kind==="c"?"url(#cr)":"url(#fg)";
+  var halo=kind==="r"?'<circle cx="'+x+'" cy="'+y+'" r="'+(r+3)+'" fill="#ff8a1e" opacity=".28"/>':kind==="b"?'<circle cx="'+x+'" cy="'+y+'" r="'+(r+3)+'" fill="#4da3ff" opacity=".3"/>':kind==="c"?'<circle cx="'+x+'" cy="'+y+'" r="'+(r+2)+'" fill="none" stroke="#ff4040" stroke-width="1.3" opacity=".95"/>':'';
   return halo+'<circle class="fin" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="rgba(0,0,0,.45)" stroke-width=".7"/>';
 }
 function svg(f,root){
@@ -642,9 +645,10 @@ function svgBox(P){
   for(i=0;i<N;i++)o+='<text x="7" y="'+(T+(i+.5)*R+3.5)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#a39889">'+(w+i)+'</text>';
   P.bx.fr.forEach(function(a,j){a.forEach(function(f){
     var y=f===0?19:cy(f),root=((OPEN[j]+f)%12)===P.rootPc,inO=P.ovl[j+":"+f],r=f===0?5:6.2;
-    if(root)o+=dotf(cx(j),y,r,"r");
-    else if(!P.hasOvl||inO)o+=dotf(cx(j),y,r,"w");
-    else o+='<circle class="fin" cx="'+cx(j)+'" cy="'+y+'" r="'+(r-1)+'" fill="rgba(20,12,8,.55)" stroke="#f5ead6" stroke-width="1.6"/>';
+    if(P.hasOvl&&inO){o+=dotf(cx(j),y,r-.6,"c");if(root)o+='<text x="'+cx(j)+'" y="'+(y+3.6)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">R</text>'}
+    else if(root)o+=dotf(cx(j),y,P.hasOvl?r-1:r,"r");
+    else if(!P.hasOvl)o+=dotf(cx(j),y,r,"w");
+    else o+='<circle class="fin" cx="'+cx(j)+'" cy="'+y+'" r="'+(r-2)+'" fill="#d8c7a4" opacity=".6"/>';
   })});
   P.blue.forEach(function(b){o+=dotf(cx(b[0]),b[1]===0?19:cy(b[1]),b[1]===0?5:6.2,"b")});
   return o+'</svg>';
@@ -655,6 +659,10 @@ function drawPent(){
   var nn=t.iv.map(function(x,n){return spell(k[2]+t.lt[n],(k[1]+x)%12)}).join("  ");
   if(PS.bl)nn+='  <span style="color:var(--blue);font-weight:700">'+spell(k[2]+(PS.t==="menor"?4:2),P.rootPc+(PS.t==="menor"?6:3))+'</span>';
   document.getElementById("nums").innerHTML=nn;
+  var lg=P.hasOvl?'<span><i style="background:#e0202c;box-shadow:0 0 0 2px #1c1612,0 0 0 3.5px #ff4040"></i>Acorde '+(P.sel?P.sel.n:"")+'</span>':'';
+  lg+='<span><i style="background:#ff8a1e"></i>Raíz</span><span><i style="background:#e8dbc0;'+(P.hasOvl?'opacity:.6':'')+'"></i>Escala</span>';
+  if(PS.bl)lg+='<span><i style="background:#4da3ff"></i>Nota azul</span>';
+  document.getElementById("leg").innerHTML=lg;
   document.getElementById("nm").textContent=nm+" pent. "+t.n;
   document.getElementById("rt").textContent="Caja "+(PS.b+1)+" · tr. "+P.lo+"–"+P.mx+(P.sel?" · forma "+P.sel.n:"");
   document.body.dataset.mode="pent";
@@ -673,7 +681,7 @@ function treePent(){
   for(i=0;i<5;i++){PS.b=i;var q=pentInfo();h+='<button class="chip'+(keep===i?" on":"")+'" data-pb="'+i+'">Caja '+(i+1)+' <small>tr. '+q.lo+'–'+q.mx+'</small></button>'}
   PS.b=keep;
   var P=pentInfo(),nm=KEYS[PS.k][0]+PT[PS.t].ch;
-  h+='</div><div class="lbl">Forma de acorde dentro de la caja (<span style="text-transform:none">'+nm+'</span>)</div><div class="chips">';
+  h+='</div><div class="lbl">Forma de acorde dentro de la caja (<span style="text-transform:none">'+nm+'</span>)</div><div style="font-size:13px;color:var(--mut);margin:0 0 6px">Elige una y sus notas se marcan en <b style="color:#ff5a5a">rojo</b> sobre la caja.</div><div class="chips">';
   P.matches.forEach(function(m,n){h+='<button class="chip'+(PS.s===n?" on":"")+'" data-ps="'+n+'">Forma '+m.n+(m.r>=12?' (+12)':'')+'</button>'});
   h+='<button class="chip'+(PS.s===-1?" on":"")+'" data-ps="-1">Ninguna</button></div>';
   h+='<p class="nts"><span class="dr"></span> raíz · <span class="dw"></span> nota del acorde · ○ otra nota de la escala'+(PS.bl?' · <span class="db"></span> nota azul':'')+'</p>';
