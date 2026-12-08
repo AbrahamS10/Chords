@@ -1140,7 +1140,9 @@ function upd(){
   document.getElementById("fp").disabled=R>=15;
   save();
 }
+function resetAudio(){try{if(AC&&AC.close)AC.close()}catch(e){}AC=null;VOICES=[]}
 function ctxA(){
+  if(AC&&(AC.state==="closed"||AC.state==="interrupted"))resetAudio();
   if(!AC){
     var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
     AC=new C();var cmp=AC.createDynamicsCompressor();cmp.connect(AC.destination);AC.out=cmp;
@@ -1191,9 +1193,12 @@ function sonar(modo){
   play(notes,modo,pent&&modo==="arp");
 }
 (function(){
-  function unlock(){document.removeEventListener("touchend",unlock);document.removeEventListener("click",unlock);try{ctxA()}catch(e){}}
+  function unlock(){try{if(!AC||AC.state!=="running")ctxA()}catch(e){}}
   document.addEventListener("touchend",unlock,{passive:true});
   document.addEventListener("click",unlock);
+  document.addEventListener("visibilitychange",function(){if(document.hidden){try{pStop()}catch(e){}resetAudio()}});
+  window.addEventListener("pageshow",function(e){if(e.persisted)resetAudio()});
+  window.addEventListener("pagehide",resetAudio);
 })();
 document.getElementById("fm").onclick=function(){R--;upd()};
 document.getElementById("fp").onclick=function(){R++;upd()};
