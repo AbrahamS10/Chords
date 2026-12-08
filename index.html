@@ -166,7 +166,7 @@ body[data-mode=pent] #addp{display:none}
 </style>
 <style>
 /* Instalada como app en iPhone: iOS difumina la franja bajo la barra de estado; bajamos el contenido para que no quede borroso */
-@media (display-mode: standalone){body{padding-top:calc(env(safe-area-inset-top) + 4px)}}
+
 </style>
 <style>
 #bar{flex-wrap:wrap;row-gap:6px}
@@ -428,6 +428,13 @@ body{background:radial-gradient(120% 80% at 50% 0%,#241a14 0%,#100d0b 60%) fixed
 .afi button{background:var(--chip);border:1px solid var(--edge);border-radius:14px;padding:10px 0;font-weight:800;color:var(--acc);font-size:16px}
 .afi button small{display:block;color:var(--mut);font-size:10px;font-weight:600}
 .afi button:active{background:var(--acc);color:#1a0e04}
+</style>
+<style id="fixtop">
+html,body{background:#100d0b}
+body{background-image:none}
+#bar{background:#1c1612;padding-top:calc(env(safe-area-inset-top) + 8px);box-shadow:none;border-bottom:1px solid var(--edge)}
+body{padding-top:0}
+@media (display-mode: browser){#bar{padding-top:8px}body{padding-top:env(safe-area-inset-top)}}
 </style>
 <script>
 var FAM=[
