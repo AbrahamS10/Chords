@@ -436,7 +436,10 @@ body{background:transparent;background-image:none}
 #stage{background-color:#100d0b}
 #nav{background:#000;border-top-color:#1e1812}
 #bar{background:#000;padding-top:calc(env(safe-area-inset-top) + 8px);box-shadow:none;border-bottom:1px solid var(--edge)}
-#nav{padding-bottom:calc(env(safe-area-inset-bottom)*.55 + 6px)}
+#nav{padding-bottom:var(--navpad,6px)}
+#tog,.btn.pl,.chip.on,#nav button.on svg{box-shadow:none!important;filter:none!important}
+.btn{box-shadow:0 1px 0 rgba(0,0,0,.6)}
+#draw svg{filter:none}
 </style>
 <script>
 var FAM=[
@@ -1122,5 +1125,17 @@ tree();view();updTrans();
 
 </script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});</script>
+<script>
+(function(){
+  var pr=document.createElement("div");pr.style.cssText="position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom);visibility:hidden";document.body.appendChild(pr);
+  function fit(){
+    var inset=pr.offsetHeight||0,strip=Math.max(0,(screen.height||0)-window.innerHeight);
+    if(window.innerHeight>screen.height)strip=0;
+    var pad=Math.max(6,inset-strip);
+    document.documentElement.style.setProperty("--navpad",pad+"px");
+  }
+  fit();window.addEventListener("resize",fit);window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
+})();
+</script>
 </body>
 </html>
