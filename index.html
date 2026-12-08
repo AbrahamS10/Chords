@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#100d0b">
+<meta name="theme-color" content="#1c1612">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +17,7 @@
 @media(prefers-color-scheme:dark){:root{--blue:#5ea0ff;--bg:#121418;--card:#1c1f26;--ink:#eceef2;--mut:#9aa1ad;--line:#6c7380;--acc:#ff8a3d;--dot:#eceef2;--bar:#3a404b;--chip:#272b34}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;height:auto;overflow:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -433,8 +434,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#241a14 0%,#100d0b 60%) fixed
 html,body{background:#100d0b}
 body{background-image:none}
 #bar{background:#1c1612;padding-top:calc(env(safe-area-inset-top) + 8px);box-shadow:none;border-bottom:1px solid var(--edge)}
-body{padding-top:0}
-@media (display-mode: browser){#bar{padding-top:8px}body{padding-top:env(safe-area-inset-top)}}
+#nav{padding-bottom:calc(env(safe-area-inset-bottom)*.55 + 6px)}
 </style>
 <script>
 var FAM=[
