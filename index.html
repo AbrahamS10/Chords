@@ -215,7 +215,7 @@ body[data-mode=pent] #addp{display:none}
 
   <details id="g-inicio" open><summary>Empieza aquí (2 minutos)</summary><div class="bd"><ul>
    <li>Abajo tienes 7 pestañas: <b>Formas</b>, <b>Escalas</b>, <b>Rueda</b> (armonía), <b>Pentat.</b> (pentatónica), <b>Buscar</b>, <b>Progres.</b> (progresión) y <b>Metro</b> (metrónomo). Tócala para abrir sus opciones y tócala otra vez para ocultarlas y ver el mástil completo.</li>
-   <li>Elige un acorde y el diagrama aparece grande. Con <b>−</b> y <b>+</b> lo mueves por el mástil; la app te dice cómo se llama en cada traste.</li>
+   <li>En <b>Formas</b> y <b>Buscar</b> ves el <b>mástil completo</b> con todas las formas del acorde, cada una de un color (E, A, D, C, G). Toca una para elegirla (y otra vez para oírla), o usa ◀ ▶. La nota <b>R</b> es la raíz; el círculo arriba del mástil es cuerda al aire y ✕ cuerda que no se toca.</li>
    <li><b>◀ ▶</b> o deslizar a los lados pasan al acorde anterior o siguiente.</li>
    <li><b>🔊 Rasgueo</b> y <b>🎶 Arpegio</b> lo hacen sonar. Nada suena si solo tocas el diagrama.</li>
    <li>La app recuerda dónde te quedaste.</li>
@@ -231,6 +231,16 @@ body[data-mode=pent] #addp{display:none}
    <li>La barra gris es una <b>cejilla</b>: un solo dedo (casi siempre el índice) presiona varias cuerdas en el mismo traste.</li>
    <li>Los números de abajo son los trastes <i>relativos</i> a la raíz: 0 es el traste de la raíz, 2 es dos trastes más arriba y −1 es uno antes.</li>
   </ul></div></details>
+
+  <details id="g-mastil"><summary>El mástil completo: todas las formas de un acorde</summary><div class="bd">
+   <p>Un mismo acorde se puede tocar en <b>varias partes del mástil</b>, con formas distintas. Por eso Re menor puede estar abierto, en el traste 5 y en el 10: son el mismo acorde con la raíz en cuerdas distintas.</p>
+   <ul>
+    <li>Cada color es una <b>forma</b> del sistema CAGED: <b style="color:#ff9a2e">E</b> (raíz en 6ª), <b style="color:#4da3ff">A</b> (raíz en 5ª), <b style="color:#3fbf86">D</b> (raíz en 4ª), <b style="color:#ff6f91">C</b> (raíz en 5ª) y <b style="color:#b07cff">G</b> (raíz en 6ª). La letra en la esquina de cada recuadro dice cuál es.</li>
+    <li>Los recuadros están ordenados de arriba (cerca de la cejilla) hacia abajo. La forma elegida se ve completa; las demás, tenues.</li>
+    <li>Abajo tienes un botón por forma con su traste. En el panel <b>☰ Acordes</b> eliges la nota y el tipo de acorde.</li>
+    <li>Las formas C y G son las más difíciles porque piden estirar la mano o hacer cejilla parcial, pero completan el mapa del acorde en todo el mástil.</li>
+   </ul>
+  </div></details>
 
   <details id="g-mover"><summary>Por qué puedes moverlo por todo el mástil</summary><div class="bd">
    <p>Estas formas no usan cuerdas al aire: todas las notas las presionan tus dedos. Si deslizas la forma un traste hacia el cuerpo de la guitarra, <b>todas</b> las notas suben un semitono a la vez y la distancia entre ellas no cambia. Por eso sigue siendo el mismo tipo de acorde (un mayor sigue siendo mayor); solo cambia la nota desde la que empieza.</p>
@@ -462,6 +472,15 @@ body[data-mode=rueda] #panel{max-height:28dvh!important}
 .wbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .wbtns .btn{flex:1 1 auto;padding:10px 8px;font-size:13px}
 </style>
+<style id="neck">
+body[data-mode=forma] #ctl .row:first-child,body[data-mode=buscar] #ctl .row:first-child{display:none}
+body[data-mode=forma] #leg,body[data-mode=buscar] #leg{display:flex}
+body[data-mode=forma] #nums,body[data-mode=buscar] #nums{display:none}
+body[data-mode=forma] #draw svg,body[data-mode=buscar] #draw svg{max-height:100%}
+.nvl{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border:1.5px solid transparent;border-radius:12px;padding:5px 9px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.nvl i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.nvl.on{border-color:var(--c)}
+</style>
 <style id="skin">
 :root{--blue:#4da3ff;--bg:#100d0b;--card:#1c1613;--ink:#f4ede2;--mut:#a89d8e;--line:#6b5f52;--acc:#ff9a2e;--acc2:#ff6a1a;--dot:#f4ede2;--bar:#f5ead6;--chip:#2a221c;--edge:#3a2f26}
 body{background:radial-gradient(120% 80% at 50% 0%,#241a14 0%,#100d0b 60%) fixed,#100d0b;letter-spacing:.005em}
@@ -542,7 +561,11 @@ var FAM=[
  {title:"Raíz en 4ª cuerda",sub:"forma D",root:2,items:[
   ["Mayor","x x 0 2 3 2"],["menor","x x 0 2 3 1"],["7","x x 0 2 1 2"],["m7","x x 0 2 1 1"],
   ["maj7","x x 0 2 2 2"],["sus4","x x 0 2 3 3"],["dim7","x x 0 1 0 1"],
-  ["dim","x x 0 1 3 1"],["m7b5","x x 0 1 1 1"],["m(maj7)","x x 0 2 2 1"],["aug","x x 0 3 3 2"],["maj7#5","x x 0 3 2 2"]]}
+  ["dim","x x 0 1 3 1"],["m7b5","x x 0 1 1 1"],["m(maj7)","x x 0 2 2 1"],["aug","x x 0 3 3 2"],["maj7#5","x x 0 3 2 2"]]},
+ {title:"Forma C (raíz en 5ª)",sub:"forma C · CAGED",root:1,items:[
+  ["Mayor","x 0 -1 -3 -2 -3"],["menor","x 0 -2 -3 -2 x"],["7","x 0 -1 0 -2 -3"],["maj7","x 0 -1 -3 -3 -3"]]},
+ {title:"Forma G (raíz en 6ª)",sub:"forma G · CAGED",root:0,items:[
+  ["Mayor","0 -1 -3 -3 -3 0"],["menor","0 -2 -3 -3 0 0"],["7","0 -1 -3 -3 -3 -2"]]}
 ];
 var GR=[["Básicos",["Mayor","menor","dim","aug","5"]],["Sus",["sus2","sus4"]],["Séptimas",["7","m7","maj7","m7b5","dim7","m(maj7)","maj7#5"]],
  ["Sextas y novenas",["6","m6","9","7#9"]],["Jazz (sin cuerdas graves)",["7 jazz","m7 jazz","maj7 jazz"]]];
@@ -557,7 +580,7 @@ FAM.forEach(function(fm){
 var S={f:0,i:0,open:{},og:{},show:false,mode:"forma"};
 var SCALES=[["Mayor (Jónico)",[0,2,4,5,7,9,11]],["Dórico",[0,2,3,5,7,9,10]],["Frigio",[0,1,3,5,7,8,10]],["Lidio",[0,2,4,6,7,9,11]],["Mixolidio",[0,2,4,5,7,9,10]],["Menor natural (Eólico)",[0,2,3,5,7,8,10]],["Locrio",[0,1,3,5,6,8,10]],["Menor armónica",[0,2,3,5,7,8,11]],["Menor melódica",[0,2,3,5,7,9,11]]];
 var KEYS=[["C",0,0],["D♭",1,1],["D",2,1],["E♭",3,2],["E",4,2],["F",5,3],["F♯",6,3],["G",7,4],["A♭",8,5],["A",9,5],["B♭",10,6],["B",11,6]];
-var LET=["C","D","E","F","G","A","B"],NAT=[0,2,4,5,7,9,11],OPENPC=[4,9,2],FN=["6ª","5ª","4ª"];
+var LET=["C","D","E","F","G","A","B"],NAT=[0,2,4,5,7,9,11],OPENPC=[4,9,2,9,4],FN=["6ª","5ª","4ª","5ª","6ª"];
 var SUF={"Mayor":"","menor":"m","dim":"dim","aug":"aug","maj7":"maj7","7":"7","m7":"m7","m7b5":"m7♭5","dim7":"dim7","m(maj7)":"m(maj7)","maj7#5":"maj7♯5"};
 var TRI={"4,7":"Mayor","3,7":"menor","3,6":"dim","4,8":"aug"};
 var SEP={"4,7,11":"maj7","4,7,10":"7","3,7,10":"m7","3,6,10":"m7b5","3,6,9":"dim7","3,7,11":"m(maj7)","4,8,11":"maj7#5"};
@@ -749,6 +772,7 @@ function roman(i,tri){
 function cand(q,pc,pref){
   var out=[];
   FAM.forEach(function(fm,k){
+    if(k>2)return;
     for(var i=0;i<fm.flat.length;i++)if(fm.flat[i][0]===q){
       var f=parse(fm.flat[i][1]),m=0;f.forEach(function(v){if(v!=="x"&&v<m)m=v});
       var r=((pc-OPENPC[k])%12+12)%12;if(r<-m)r+=12;
@@ -915,7 +939,7 @@ function allCands(q,pc){
   return out;
 }
 function applyBuscar(){
-  var pc=KEYS[BS.k][1],c=allCands(BS.q,pc);if(!c.length)return;
+  var pc=KEYS[BS.k][1],c=nvList(BS.q,pc);if(!c.length)return;
   if(BS.p>=c.length)BS.p=0;
   var x=c[BS.p];S.f=x.k;S.i=x.i;R=x.r;
   SCH={f:x.k,i:x.i,R:x.r,name:spell(KEYS[BS.k][2],pc)+SUF2[BS.q],ctx:"Posición "+(BS.p+1)+"/"+c.length+" · raíz en la "+FN[x.k]+" cuerda"};
@@ -936,14 +960,15 @@ function treeBuscar(){
   KEYS.forEach(function(k,n){h+='<button class="chip'+(n===BS.k?" on":"")+'" data-bk="'+n+'">'+k[0]+'</button>'});
   h+='</div><div class="lbl">Tipo de acorde</div><div class="chips">';
   QLIST.forEach(function(q,n){h+='<button class="chip'+(q===BS.q?" on":"")+'" data-bq="'+n+'">'+esc(q)+'</button>'});
-  var c=allCands(BS.q,KEYS[BS.k][1]);
-  h+='</div><div class="lbl">Posiciones (dónde tocarlo)</div><div class="chips">';
-  c.forEach(function(x,n){h+='<button class="chip'+(n===BS.p?" on":"")+'" data-bp="'+n+'">'+FN[x.k]+' cuerda <small>tr. '+x.r+'</small></button>'});
+  var c=nvList(BS.q,KEYS[BS.k][1]);
+  h+='</div><div class="lbl">Formas de este acorde (también puedes tocarlas en el mástil)</div><div class="chips">';
+  c.forEach(function(x,n){h+='<button class="chip'+(n===BS.p?" on":"")+'" data-bp="'+n+'"><span style="color:'+NVC[x.k]+'">●</span> '+NVL[x.k]+' <small>tr. '+x.r+'</small></button>'});
   return h+'</div><p class="nts">Elige la posición más cercana a donde ya tienes la mano. Con − y + puedes moverlo por el mástil.</p>';
 }
 function pName(off,q,k){return spell(KEYS[k][2]+LSTEP[off],(KEYS[k][1]+off)%12)+SUF2[q]}
 function itemQP(it){return {q:FAM[it.f].flat[it.i][0],pc:(OPENPC[it.f]+it.R)%12}}
 function pickVoice(c,prev){
+  var c3=c.filter(function(x){return x.k<3});if(c3.length)c=c3;
   var b=c[0],tgt=PR.zone>0?ZONES[PR.zone][1]:null;
   c.forEach(function(x){
     if(tgt!==null){var dx=Math.abs(x.r-tgt),db=Math.abs(b.r-tgt);if(dx<db||(dx===db&&prev!==null&&Math.abs(x.r-prev)<Math.abs(b.r-prev)))b=x}
@@ -1569,6 +1594,92 @@ function treeRueda(){
   return h+'<p class="nts">Toca un acorde de la rueda para elegirlo; vuelve a tocarlo para oírlo. El centro cambia a la tonalidad relativa.</p>';
 }
 
+/* ===== Mástil completo: todas las formas de un acorde ===== */
+var NVC=["#ff9a2e","#4da3ff","#3fbf86","#ff6f91","#b07cff"],NVL=["E","A","D","C","G"],NVN=19;
+function nvQ(){
+  if(S.mode==="buscar")return {q:BS.q,pc:KEYS[BS.k][1]};
+  return {q:FAM[S.f].flat[S.i][0],pc:(OPENPC[S.f]+R)%12};
+}
+function nvName(q,pc){
+  var ki=0;for(var i=0;i<12;i++)if(KEYS[i][1]===pc)ki=i;
+  return KEYS[ki][0]+(SUF2[q]!==undefined?SUF2[q]:" "+q);
+}
+function nvList(q,pc){
+  var seen={},out=[];
+  allCands(q,pc).forEach(function(x){
+    var f=parse(FAM[x.k].flat[x.i][1]),key=f.map(function(v){return v==="x"?"x":x.r+v}).join(","),lo=99,hi=0;
+    if(seen[key])return;seen[key]=1;
+    f.forEach(function(v){if(v!=="x"){var a=x.r+v;if(a>0&&a<lo)lo=a;if(a>hi)hi=a}});
+    if(hi>NVN)return;
+    x.lo=lo===99?0:lo;x.hi=hi;out.push(x);
+  });
+  out.sort(function(a,b){return a.lo-b.lo||a.k-b.k});
+  return out;
+}
+function nvSel(list){
+  if(S.mode==="buscar")return Math.min(BS.p,list.length-1);
+  var s=-1;list.forEach(function(x,n){if(x.k===S.f&&x.i===S.i&&x.r===R)s=n});
+  return s<0?0:s;
+}
+function nvCtx(list,n){var x=list[n];return "Forma "+NVL[x.k]+" · "+(n+1)+" de "+list.length+" · raíz en la "+FN[x.k]+" cuerda, traste "+x.r}
+function drawNeck(){
+  var c=nvQ(),list=nvList(c.q,c.pc),sel=list.length?nvSel(list):-1,name=nvName(c.q,c.pc);
+  if(S.mode==="buscar"){var ps=KEYS[BS.k];name=spell(ps[2],c.pc)+SUF2[c.q]}
+  var X0=62,G=50,Y0=34,FH=28,W=360,H=Y0+NVN*FH+14,i,n,o;
+  function X(s){return X0+s*G}
+  function Y(f){return Y0+(f-.5)*FH}
+  o='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mástil con todas las formas de '+esc(name)+'">';
+  o+='<rect x="'+(X0-22)+'" y="'+Y0+'" width="'+(5*G+44)+'" height="'+(NVN*FH)+'" rx="4" fill="#2a1d13"/>';
+  for(i=1;i<=NVN;i++)o+='<line x1="'+(X0-22)+'" x2="'+(X0+5*G+22)+'" y1="'+(Y0+i*FH)+'" y2="'+(Y0+i*FH)+'" stroke="#6d5a45" stroke-width="1.4"/>';
+  o+='<rect x="'+(X0-22)+'" y="'+(Y0-4)+'" width="'+(5*G+44)+'" height="6" fill="#e8dcc4"/>';
+  [3,5,7,9,15,17,19].forEach(function(f){o+='<circle cx="'+(X0+2.5*G)+'" cy="'+Y(f)+'" r="5" fill="#4a3a2a"/>'});
+  o+='<circle cx="'+(X0+1.5*G)+'" cy="'+Y(12)+'" r="5" fill="#4a3a2a"/><circle cx="'+(X0+3.5*G)+'" cy="'+Y(12)+'" r="5" fill="#4a3a2a"/>';
+  [1,3,5,7,9,12,15,17,19].forEach(function(f){o+='<text x="22" y="'+(Y(f)+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#a39889">'+f+'</text>'});
+  for(i=0;i<6;i++)o+='<line class="str" x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y0+'" y2="'+(Y0+NVN*FH)+'" stroke="#d9cdb5" stroke-width="'+(2.8-i*.38).toFixed(2)+'"/>';
+  function voicing(n){
+    var x=list[n],f=parse(FAM[x.k].flat[x.i][1]),col=NVC[x.k],on=n===sel,g="",s0=9,s1=-1,lo=99,hi=0;
+    f.forEach(function(v,s){if(v==="x")return;var a=x.r+v;if(s<s0)s0=s;if(s>s1)s1=s;if(a>0){if(a<lo)lo=a;if(a>hi)hi=a}});
+    g+='<g opacity="'+(sel<0||on?1:.4)+'">';
+    if(hi>0){
+      var bx=X(s0)-17,bw=X(s1)-X(s0)+34,by=Y0+(lo-1)*FH+2,bh=(hi-lo+1)*FH-4;
+      g+='<rect data-v="'+n+'" x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="13" fill="'+col+'" fill-opacity="'+(on?.2:.12)+'" stroke="'+col+'" stroke-opacity="'+(on?1:.6)+'" stroke-width="'+(on?2.4:1.4)+'"/>';
+      g+='<circle cx="'+(bx+1)+'" cy="'+(by+1)+'" r="9" fill="'+col+'" data-v="'+n+'"/><text x="'+(bx+1)+'" y="'+(by+5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#1a1208" pointer-events="none">'+NVL[x.k]+'</text>';
+    }
+    f.forEach(function(v,s){
+      if(v==="x"){if(on)g+='<text x="'+X(s)+'" y="23" text-anchor="middle" font-size="13" font-weight="800" fill="#a39889">✕</text>';return}
+      var a=x.r+v,root=s===FAM[x.k].root;
+      if(a===0){if(on)g+='<circle cx="'+X(s)+'" cy="19" r="6.5" fill="none" stroke="'+col+'" stroke-width="2.4"/>';return}
+      g+='<circle data-v="'+n+'" cx="'+X(s)+'" cy="'+Y(a)+'" r="'+(on?11:9.5)+'" fill="'+(root?"#fff":col)+'" stroke="'+(root?col:"#1a1208")+'" stroke-width="'+(root?3:1.2)+'"/>';
+      if(root)g+='<text x="'+X(s)+'" y="'+(Y(a)+4)+'" text-anchor="middle" font-size="11" font-weight="800" fill="'+col+'" pointer-events="none">R</text>';
+    });
+    return g+'</g>';
+  }
+  var order=[];for(n=0;n<list.length;n++)if(n!==sel)order.push(n);if(sel>=0)order.push(sel);
+  order.forEach(function(k2){o+=voicing(k2)});
+  o+='</svg>';
+  var d=document.getElementById("draw");d.innerHTML=o;
+  document.body.dataset.mode=S.mode;
+  document.getElementById("strum").textContent="🔊 Rasgueo";
+  document.getElementById("arp").textContent="🎶 Arpegio";
+  var lg='';
+  list.forEach(function(x,n){lg+='<button class="nvl'+(n===sel?" on":"")+'" data-v="'+n+'" style="--c:'+NVC[x.k]+'"><i></i>'+NVL[x.k]+' · tr. '+x.r+'</button>'});
+  document.getElementById("leg").innerHTML=lg;
+  document.getElementById("nm").textContent=name;
+  document.getElementById("rt").textContent=sel>=0?nvCtx(list,sel):"Sin formas para este acorde";
+  document.getElementById("nums").textContent=sel>=0?"":"";
+  if(sel>=0){var x0=list[sel];S.f=x0.k;S.i=x0.i;R=x0.r;SCH={f:x0.k,i:x0.i,R:x0.r,name:name,ctx:nvCtx(list,sel)}}
+  save();
+}
+function nvPick(n,silent){
+  var c=nvQ(),list=nvList(c.q,c.pc);if(!list.length)return;
+  n=((n%list.length)+list.length)%list.length;
+  var again=n===nvSel(list),x=list[n],p=document.getElementById("panel"),st=p.scrollTop;
+  if(S.mode==="buscar"){BS.p=n}
+  else{S.f=x.k;S.i=x.i;R=x.r}
+  draw();tree();p.scrollTop=st;
+  if(again&&!silent)sonar("strum");
+}
+
 function save(){
   try{localStorage.setItem(KS,JSON.stringify({mode:S.mode,f:S.f,i:S.i,R:R,SS:SS,PS:PS,BS:BS,PR:{list:PR.list,bpm:PR.bpm,beats:PR.beats,metro:PR.metro,key:PR.key,mode:PR.mode,zone:PR.zone},W:{k:WH.k,m:WH.m,t:WH.t,bor:WH.bor,sec:WH.sec,arr:WH.arr,aud:WH.aud,sel:WH.sel},M:{bpm:M.bpm,l:M.l,sub:M.sub,cnt:M.cnt,tr:M.tr,mu:M.mu,nm:M.nm}}))}catch(e){}
 }
@@ -1577,13 +1688,13 @@ function load(){
     var j=JSON.parse(localStorage.getItem(KS)||"null");if(!j)return;
     var ok=function(n,a,b){return typeof n==="number"&&n>=a&&n<=b&&Math.floor(n)===n};
     if(["forma","escala","pent","buscar","prog","metro","rueda"].indexOf(j.mode)>=0)S.mode=j.mode;
-    if(ok(j.f,0,2)&&ok(j.i,0,FAM[j.f].flat.length-1)){S.f=j.f;S.i=j.i}
+    if(ok(j.f,0,FAM.length-1)&&ok(j.i,0,FAM[j.f].flat.length-1)){S.f=j.f;S.i=j.i}
     if(ok(j.R,0,15))R=j.R;
     var a=j.SS||{};if(ok(a.k,0,11))SS.k=a.k;if(ok(a.m,0,SCALES.length-1))SS.m=a.m;if(ok(a.d,0,6))SS.d=a.d;if(a.t==="tri"||a.t==="sep")SS.t=a.t;if(ok(a.p,-1,2))SS.p=a.p;if(a.v==="acordes"||a.v==="mastil")SS.v=a.v;if(ok(a.b,0,6))SS.b=a.b;if(ok(a.tr,-1,6))SS.tr=a.tr;
     a=j.PS||{};if(ok(a.k,0,11))PS.k=a.k;if(a.t==="menor"||a.t==="mayor")PS.t=a.t;if(ok(a.b,0,4))PS.b=a.b;if(ok(a.s,-1,5))PS.s=a.s;if(typeof a.bl==="boolean")PS.bl=a.bl;
     a=j.BS||{};if(ok(a.k,0,11))BS.k=a.k;if(QLIST.indexOf(a.q)>=0)BS.q=a.q;if(ok(a.p,0,20))BS.p=a.p;
     a=j.PR||{};
-    if(Array.isArray(a.list))PR.list=a.list.filter(function(x){return x&&ok(x.f,0,2)&&ok(x.i,0,FAM[x.f].flat.length-1)&&ok(x.R,0,15)&&typeof x.name==="string"}).slice(0,64).map(function(x){return {f:x.f,i:x.i,R:x.R,name:x.name.slice(0,24)}});
+    if(Array.isArray(a.list))PR.list=a.list.filter(function(x){return x&&ok(x.f,0,FAM.length-1)&&ok(x.i,0,FAM[x.f].flat.length-1)&&ok(x.R,0,15)&&typeof x.name==="string"}).slice(0,64).map(function(x){return {f:x.f,i:x.i,R:x.R,name:x.name.slice(0,24)}});
     if(ok(a.bpm,40,220))PR.bpm=a.bpm;if(a.beats===2||a.beats===4)PR.beats=a.beats;if(typeof a.metro==="boolean")PR.metro=a.metro;
     a=j.W||{};
     if(ok(a.k,0,11))WH.k=a.k;if(ok(a.m,0,8))WH.m=a.m;if(a.t==="tri"||a.t==="sep")WH.t=a.t;
@@ -1605,7 +1716,12 @@ function load(){
   }catch(e){}
 }
 function treeForma(){
-  var h=info("g-fam","¿Qué son estas formas?");
+  var nq=nvQ(),nl=nvList(nq.q,nq.pc),sel=nl.length?nvSel(nl):-1;
+  var h=info("g-fam","¿Qué son estas formas?")+'<div class="lbl">Nota del acorde</div><div class="chips">';
+  KEYS.forEach(function(k){h+='<button class="chip'+(k[1]===nq.pc?" on":"")+'" data-fk="'+k[1]+'">'+k[0]+'</button>'});
+  h+='</div><div class="lbl">Todas las formas de '+esc(nvName(nq.q,nq.pc))+' en el mástil ('+nl.length+')</div><div class="chips">';
+  nl.forEach(function(x,n){h+='<button class="chip'+(n===sel?" on":"")+'" data-nv="'+n+'"><span style="color:'+NVC[x.k]+'">●</span> '+NVL[x.k]+' <small>tr. '+x.r+'</small></button>'});
+  h+='</div><div class="lbl">Elegir tipo de acorde por familia</div>';
   FAM.forEach(function(fm,k){
     var op=!!S.open[k];
     h+='<div class="fam"><button class="fh" data-f="'+k+'"><span>'+(op?"▾":"▸")+'</span>'+fm.title+' <small>'+fm.sub+'</small></button>';
@@ -1668,6 +1784,7 @@ function tree(){
   save();
 }
 function draw(){
+  if(S.mode==="forma"||S.mode==="buscar"){drawNeck();return}
   if(S.mode==="metro"){drawMetro();return}
   if(S.mode==="rueda"){drawRueda();return}
   if(S.mode==="pent"){drawPent();return}
@@ -1687,6 +1804,7 @@ function view(){
 }
 function go(d){
   if(S.mode==="metro"||S.mode==="rueda")return;
+  if(S.mode==="forma"||S.mode==="buscar"){var q=nvQ(),l=nvList(q.q,q.pc);if(l.length)nvPick(nvSel(l)+d,true);return}
   if(S.mode==="pent"){PS.b=(PS.b+d+5)%5;PS.s=0;draw()}
   else if(S.mode==="escala"&&SS.v==="mastil"){SS.b=(SS.b+d+7)%7;draw()}
   else if(S.mode==="escala"){SS.d=(SS.d+d+7)%7;applyScale()}
@@ -1713,6 +1831,12 @@ document.getElementById("panel").addEventListener("click",function(e){
   if(d.bk!==undefined){BS.k=+d.bk;BS.p=0;applyBuscar();tree();return}
   if(d.bq!==undefined){BS.q=QLIST[+d.bq];BS.p=0;applyBuscar();tree();return}
   if(d.bp!==undefined){BS.p=+d.bp;applyBuscar();tree();return}
+  if(d.nv!==undefined){nvPick(+d.nv,true);return}
+  if(d.fk!==undefined){
+    var fk=S.f,sh=parse(FAM[fk].flat[S.i][1]),mm=0;sh.forEach(function(v){if(v!=="x"&&v<mm)mm=v});
+    var rr=((+d.fk-OPENPC[fk])%12+12)%12;if(rr<-mm)rr+=12;if(rr>15&&rr-12>=-mm)rr-=12;
+    R=rr;draw();tree();return;
+  }
   if(d.pn!==undefined){pShow(+d.pn,false);return}
   if(d.pd!==undefined){PR.list.splice(+d.pd,1);if(PR.idx>=PR.list.length)PR.idx=0;if(!PR.list.length)pStop();updTrans();tree();return}
   if(d.pclr){pStop();PR.list=[];PR.idx=0;updTrans();tree();return}
@@ -1739,6 +1863,7 @@ document.getElementById("nav").addEventListener("click",function(e){
 document.addEventListener("click",function(e){if(e.target.closest("button")&&navigator.vibrate)try{navigator.vibrate(6)}catch(x){}});
 function flash(){var d=document.getElementById("draw");d.classList.remove("snd");void d.offsetWidth;d.classList.add("snd");clearTimeout(flash.t);flash.t=setTimeout(function(){d.classList.remove("snd")},900)}
 document.getElementById("draw").addEventListener("click",function(e){var b=e.target.closest("button[data-ma]");if(b)metroAct(b.dataset)});
+document.getElementById("stage").addEventListener("click",function(e){var t=e.target.closest("[data-v]");if(t&&(S.mode==="forma"||S.mode==="buscar"))nvPick(+t.dataset.v,false)});
 document.getElementById("draw").addEventListener("click",function(e){var t=e.target.closest("[data-w],[data-wa]");if(!t||S.mode!=="rueda")return;if(t.dataset.w!==undefined)wSelect(t.dataset.w);else wheelAct(t.dataset)});
 document.getElementById("mpill").onclick=function(){mStop()};
 document.addEventListener("input",function(e){if(e.target.id==="mrng")mTempo(+e.target.value)});
