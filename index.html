@@ -309,6 +309,7 @@ body[data-mode=pent] #addp{display:none}
     <li><b>Colores:</b> círculo rojo alrededor = notas del acorde que elegiste; naranja = raíz; crema = notas de la escala; azul = nota azul.</li>
     <li><b>Forma de acorde dentro de la caja:</b> al elegir una (E, A, D, C o G), sus notas se rodean con un <b style="color:#ff5a5a">círculo rojo</b>. Las notas de la escala siguen en crema, la raíz en naranja y la nota azul en azul. Debajo del mástil hay una leyenda de colores.</li>
     <li><b>🔊 Acorde</b> toca esa forma y <b>🎶 Escala</b> toca la caja de grave a agudo.</li>
+    <li><b>Country:</b> usa la <b>pentatónica mayor</b> con la <b>♭3 en azul</b>. Desliza de la ♭3 a la 3 (un «bend» o «slide») y tienes el sonido típico del country-blues. Sobre acordes dominantes (I7, V7) prueba también el modo <b>Mixolidio</b> en Escalas.</li>
     <li>Todo se repite 12 trastes más arriba. La pentatónica menor de La y la mayor de Do comparten las mismas notas: son escalas relativas.</li>
    </ul>
   </div></details>
@@ -912,9 +913,9 @@ function treePent(){
   var h=info("g-pent","¿Qué son las cajas y las notas azules?")+'<div class="lbl">Nota raíz</div><div class="chips">',i;
   KEYS.forEach(function(k,n){h+='<button class="chip'+(n===PS.k?" on":"")+'" data-pk="'+n+'">'+k[0]+'</button>'});
   h+='</div><div class="lbl">Tipo</div><div class="chips">';
-  [["menor","Pentatónica menor"],["mayor","Pentatónica mayor"]].forEach(function(t){h+='<button class="chip'+(PS.t===t[0]?" on":"")+'" data-pt="'+t[0]+'">'+t[1]+'</button>'});
+  [["menor","Pentatónica menor"],["mayor","Pentatónica mayor (country)"]].forEach(function(t){h+='<button class="chip'+(PS.t===t[0]?" on":"")+'" data-pt="'+t[0]+'">'+t[1]+'</button>'});
   h+='</div>';
-  h+='<div class="lbl">Nota azul (blues)</div><div class="chips"><button class="chip'+(PS.bl?" on":"")+'" data-bl="1">'+'<span class="db"></span> Notas azules · '+(PS.t==="menor"?"♭5":"♭3")+'</button></div>';
+  h+='<div class="lbl">Nota azul (blues)</div><div class="chips"><button class="chip'+(PS.bl?" on":"")+'" data-bl="1">'+'<span class="db"></span> Notas azules · '+(PS.t==="menor"?"♭5 (blues)":"♭3 (country-blues)")+'</button></div>';
   h+='<div class="lbl">Caja (posición en el mástil)</div><div class="chips">';
   var keep=PS.b;
   for(i=0;i<5;i++){PS.b=i;var q=pentInfo();h+='<button class="chip'+(keep===i?" on":"")+'" data-pb="'+i+'">Caja '+(i+1)+' <small>tr. '+q.lo+'–'+q.mx+'</small></button>'}
