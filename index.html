@@ -1300,7 +1300,16 @@ function metroAct(d){
   if(struct)M.nm="";
   mAfter(struct);
 }
-function mComps(n){var out=[];(function rec(rem,cur){if(out.length>=10)return;if(!rem){out.push(cur.join("+"));return}[3,2,4].forEach(function(p){if(p<=rem&&cur.length<7)rec(rem-p,cur.concat(p))})})(n,[]);return out}
+function mComps(n){
+  var out=[];
+  (function rec(rem,cur){
+    if(!rem){out.push(cur.slice());return}
+    [2,3,4,1].forEach(function(p){if(p<=rem&&cur.length<10){cur.push(p);rec(rem-p,cur);cur.pop()}});
+  })(n,[]);
+  out=out.filter(function(c){return c.length>1&&c.length<n&&c.filter(function(x){return x===1}).length<=2});
+  out.sort(function(a,b){var ha=a.indexOf(1)>=0,hb=b.indexOf(1)>=0;return ha-hb||Math.max.apply(0,a)-Math.max.apply(0,b)||a.length-b.length||(a.join("")<b.join("")?-1:1)});
+  return out.slice(0,40).map(function(c){return c.join("+")});
+}
 function treeMetro(){
   var h=info("g-metro","¿Cómo uso el metrónomo?")+'<div class="lbl">Elige un compás o un ejemplo</div>',lastc="";
   h+='<div class="chips">';
